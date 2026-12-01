@@ -3,22 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Kia Cerato Log</title>
+    <title>Kia Cerato Log v20.1</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
             --bg-color: #000000;
             --text-color: #ffffff;
-            --hint-color: #8e8e93; 
+            --hint-color: #8e8e93;
             --link-color: #0a84ff;
             --button-color: #0a84ff;
-            --button-text-color: #ffffff;
-            --card-bg: rgba(30, 30, 32, 0.7);
+            --card-bg: rgba(28, 28, 30, 0.78);
+            --card-solid: #1c1c1e;
             --card-border: rgba(255, 255, 255, 0.1);
             --kia-red: #ff3b30;
             --green-color: #32d74b;
             --yellow-color: #ffd60a;
+            --orange-color: #ff9f0a;
+            --purple-color: #bf5af2;
+            --teal-color: #64d2ff;
         }
+
+        * { box-sizing: border-box; }
 
         html, body {
             height: 100%; margin: 0; padding: 0;
@@ -32,202 +37,324 @@
 
         .content {
             flex: 1; overflow-y: auto; overflow-x: hidden;
-            padding: 20px; padding-bottom: calc(100px + env(safe-area-inset-bottom));
+            padding: 20px; padding-bottom: calc(105px + env(safe-area-inset-bottom));
             -webkit-overflow-scrolling: touch;
         }
 
-        .animate-in { opacity: 0; transform: translateY(15px); transition: opacity 0.4s ease-out, transform 0.4s ease-out; }
+        .animate-in { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease-out, transform 0.45s ease-out; }
         .animate-in.visible { opacity: 1; transform: translateY(0); }
 
+        /* ПРЕМИУМ ШАПКА */
         .app-header-container {
-            position: relative; margin: -20px -20px 20px -20px; height: 200px;
-            overflow: hidden; display: flex; align-items: flex-end; padding: 20px;
+            position: relative; margin: -20px -20px 18px -20px; height: 215px;
+            overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+            padding: 16px 20px 18px 20px;
             background: linear-gradient(135deg, #1c1c1e 0%, #000000 100%);
         }
         .app-header-bg {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            object-fit: cover; z-index: 1; opacity: 0.75; object-position: 50% 30%; 
+            object-fit: cover; z-index: 1; opacity: 0.72; object-position: 50% 35%;
         }
         .app-header-overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, var(--bg-color) 100%); z-index: 2;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.15) 40%, var(--bg-color) 100%);
+            z-index: 2;
         }
+        .header-top-bar {
+            position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        }
+        .garage-pill, .passport-pill {
+            background: rgba(20, 20, 22, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.16); border-radius: 20px;
+            padding: 6px 12px; font-size: 12px; font-weight: 700; color: #fff;
+            display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: transform 0.15s;
+        }
+        .garage-pill:active, .passport-pill:active { transform: scale(0.95); }
+
         .app-header-content {
             position: relative; z-index: 3; width: 100%; display: flex; flex-direction: column; justify-content: flex-end;
         }
-        h1 { margin: 0 0 12px 0; font-size: 32px; font-weight: 800; letter-spacing: 0.5px; line-height: 1; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+        h1 { margin: 0 0 10px 0; font-size: 30px; font-weight: 800; letter-spacing: 0.3px; line-height: 1.05; text-shadow: 0 2px 12px rgba(0,0,0,0.85); }
 
-        .car-info-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap;}
+        .car-info-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
         .license-plate {
             display: inline-flex; align-items: center; background-color: #fff; color: #000;
-            border-radius: 6px; font-family: -apple-system, BlinkMacSystemFont, "Condensed", sans-serif;
-            font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.5); cursor: pointer; height: 32px;
+            border-radius: 6px; font-family: "Arial Narrow", "Condensed", sans-serif;
+            font-weight: 800; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); cursor: pointer; height: 32px;
         }
-        .plate-number { padding: 0 8px; letter-spacing: 1px; font-size: 18px; text-transform: uppercase; }
+        .plate-number { padding: 0 8px; letter-spacing: 1px; font-size: 17px; text-transform: uppercase; }
         .plate-region { border-left: 1px solid rgba(0,0,0,0.8); padding: 0 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 0.9; height: 100%; }
         .region-code { font-size: 11px; }
         .plate-flag { display: flex; align-items: center; font-size: 7px; }
 
         .odometer-badge {
-            background: rgba(40, 40, 40, 0.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.15); border-radius: 8px;
+            background: rgba(34, 34, 36, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.16); border-radius: 8px;
             padding: 0 12px; height: 32px; display: flex; align-items: center;
             font-variant-numeric: tabular-nums; font-weight: 700; font-size: 16px; color: #fff; cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
         }
-        .odometer-icon { margin-right: 6px; font-size: 12px; color: var(--hint-color); font-weight: 600;}
+        .odometer-icon { margin-right: 6px; font-size: 12px; color: var(--hint-color); font-weight: 600; }
 
-        .widgets-container { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-        
+        /* КАРУСЕЛЬ РАСХОДНИКОВ */
+        .widgets-carousel {
+            display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; margin: 0 -20px 14px -20px; padding-left: 20px; padding-right: 20px;
+            scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        }
+        .widgets-carousel::-webkit-scrollbar { display: none; }
+
         .service-widget {
+            flex: 0 0 calc(50% - 6px); min-width: 158px; scroll-snap-align: start;
             background: var(--card-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            border: 1px solid var(--card-border); border-radius: 18px; padding: 16px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2); display: flex; flex-direction: column; cursor: pointer; transition: transform 0.2s;
+            border: 1px solid var(--card-border); border-radius: 18px; padding: 15px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.22); display: flex; flex-direction: column; cursor: pointer; transition: transform 0.2s;
         }
         .service-widget:active { transform: scale(0.96); }
-        
+
+        .add-widget-card {
+            flex: 0 0 110px; scroll-snap-align: start;
+            background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.2);
+            border-radius: 18px; padding: 15px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 8px; cursor: pointer; color: var(--hint-color);
+            font-size: 12px; font-weight: 700; text-align: center; transition: background 0.2s;
+        }
+        .add-widget-card:active { background: rgba(255,255,255,0.1); }
+        .add-widget-plus { font-size: 28px; color: var(--link-color); line-height: 1; }
+
         @keyframes pulse-danger {
-            0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.4); border-color: rgba(255, 59, 48, 0.5); }
-            70% { box-shadow: 0 0 0 12px rgba(255, 59, 48, 0); border-color: rgba(255, 59, 48, 0.2); }
+            0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.45); border-color: rgba(255, 59, 48, 0.6); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 59, 48, 0); border-color: rgba(255, 59, 48, 0.25); }
             100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); border-color: var(--card-border); }
         }
         .danger-pulse-card { animation: pulse-danger 2s infinite; }
 
-        .service-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .service-title { font-size: 12px; text-transform: uppercase; color: #ffffff; font-weight: 800; letter-spacing: 0.8px; }
+        .service-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .service-title { font-size: 12px; text-transform: uppercase; color: #fff; font-weight: 800; letter-spacing: 0.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .service-icon { font-size: 18px; }
-        
-        .service-left-big { font-size: 26px; font-weight: 800; color: #ffffff; line-height: 1; }
-        .service-left-label { font-size: 12px; color: var(--hint-color); margin-top: 4px; margin-bottom: 12px; font-weight: 600; }
-        .service-target { font-size: 12px; color: var(--link-color); font-weight: 700; margin-bottom: 4px; }
-        .service-last-km { font-size: 11px; color: var(--hint-color); margin-bottom: 14px; font-weight: 600; }
+        .service-left-big { font-size: 24px; font-weight: 800; color: #fff; line-height: 1; font-variant-numeric: tabular-nums; }
+        .service-left-label { font-size: 11px; color: var(--hint-color); margin-top: 4px; margin-bottom: 10px; font-weight: 600; }
+        .service-target { font-size: 11px; color: var(--link-color); font-weight: 700; margin-bottom: 3px; }
+        .service-last-km { font-size: 11px; color: var(--hint-color); margin-bottom: 12px; font-weight: 600; }
+        .service-progress-bg { height: 6px; width: 100%; background-color: rgba(0,0,0,0.55); border-radius: 3px; overflow: hidden; margin-top: auto; }
+        .service-progress-fill { height: 100%; width: 0%; background-color: var(--green-color); border-radius: 3px; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
 
-        .service-progress-bg { height: 6px; width: 100%; background-color: rgba(0,0,0,0.5); border-radius: 3px; overflow: hidden; margin-top: auto; box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);}
-        .service-progress-fill { height: 100%; width: 0%; background-color: var(--green-color); border-radius: 3px; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
-
-        .insurance-banner {
+        /* ПЛАШКИ НА ГЛАВНОЙ */
+        .quick-banners { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+        .dash-banner {
             background: var(--card-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            border: 1px solid var(--card-border); border-radius: 16px; padding: 16px; margin-bottom: 24px;
-            display: flex; justify-content: space-between; align-items: center; cursor: pointer; 
-            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 1px solid var(--card-border); border-radius: 16px; padding: 14px 16px;
+            display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+            transition: transform 0.18s, border-color 0.2s;
         }
-        .insurance-banner:active { transform: scale(0.97); }
-        .ins-banner-left { display: flex; align-items: center; gap: 14px; }
-        .ins-banner-icon { font-size: 24px; }
-        .ins-banner-title { font-size: 14px; font-weight: 800; color: #fff; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 4px;}
-        .ins-banner-sub { font-size: 12px; color: var(--hint-color); font-weight: 600;}
-        .ins-banner-right { display: flex; align-items: center; gap: 10px; }
-        .ins-banner-days { font-size: 16px; font-weight: 800; color: #fff; }
-        .ins-banner-arrow { font-size: 20px; color: var(--hint-color); padding-bottom: 2px;}
+        .dash-banner:active { transform: scale(0.97); }
+        .banner-left { display: flex; align-items: center; gap: 12px; }
+        .banner-icon { font-size: 22px; }
+        .banner-title { font-size: 13px; font-weight: 800; color: #fff; letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 2px; }
+        .banner-sub { font-size: 12px; color: var(--hint-color); font-weight: 600; }
+        .banner-right { display: flex; align-items: center; gap: 8px; }
+        .banner-val { font-size: 15px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+        .banner-arrow { font-size: 20px; color: var(--hint-color); }
 
+        /* ПОЛЯ ВВОДА */
+        .section-heading { font-size: 16px; font-weight: 800; margin: 4px 0 12px 2px; color: #fff; letter-spacing: 0.3px; }
         .input-row {
-            background-color: var(--card-bg); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
-            border: 1px solid var(--card-border); transition: border-color 0.2s;
+            background-color: var(--card-bg); border-radius: 14px; padding: 12px 15px; margin-bottom: 10px;
+            border: 1px solid var(--card-border); transition: border-color 0.2s, background-color 0.2s;
         }
-        .input-row:focus-within { background-color: rgba(40, 40, 42, 0.9); border-color: rgba(255,255,255,0.3); }
-        label { display: block; font-size: 11px; color: var(--hint-color); margin-bottom: 8px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;}
-        input, select { width: 100%; background: transparent; border: none; color: #ffffff; font-size: 17px; outline: none; padding: 0; font-family: inherit; font-weight: 600;}
+        .input-row:focus-within { background-color: rgba(42, 42, 45, 0.95); border-color: rgba(10, 132, 255, 0.6); }
+        label { display: block; font-size: 11px; color: var(--hint-color); margin-bottom: 6px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+        input, select { width: 100%; background: transparent; border: none; color: #ffffff; font-size: 16px; outline: none; padding: 0; font-family: inherit; font-weight: 600; }
         select { -webkit-appearance: none; }
+        select option { background: #1c1c1e; color: #fff; }
         input[type="date"] { color-scheme: dark; }
+        input::placeholder { color: rgba(255,255,255,0.25); }
 
+        /* КНОПКИ */
         .page-save-btn {
             width: 100%; background: linear-gradient(135deg, #0a84ff 0%, #0056b3 100%);
-            color: #ffffff; border: none; border-radius: 16px; padding: 16px; font-size: 17px; font-weight: 700; cursor: pointer;
-            margin-top: 14px; margin-bottom: 10px; box-shadow: 0 6px 20px rgba(10, 132, 255, 0.3);
-            transition: transform 0.15s, opacity 0.15s; display: flex; justify-content: center; align-items: center; letter-spacing: 0.5px;
+            color: #ffffff; border: none; border-radius: 14px; padding: 15px; font-size: 16px; font-weight: 700; cursor: pointer;
+            margin-top: 10px; margin-bottom: 8px; box-shadow: 0 6px 20px rgba(10, 132, 255, 0.3);
+            transition: transform 0.15s; display: flex; justify-content: center; align-items: center; gap: 8px;
         }
-        .page-save-btn:active { transform: scale(0.96); }
+        .page-save-btn:active { transform: scale(0.97); }
         .page-save-btn.edit-mode { background: linear-gradient(135deg, #34c759 0%, #248a3d 100%); box-shadow: 0 6px 20px rgba(52, 199, 89, 0.3); }
+        .btn-secondary { background: rgba(255,255,255,0.08); box-shadow: none; border: 1px solid rgba(255,255,255,0.14); }
+        .btn-danger { background: rgba(255,59,48,0.14); color: #ff453a; box-shadow: none; border: 1px solid rgba(255, 59, 48, 0.35); }
 
+        /* СТРАХОВКА */
         .insurance-status-card {
-            background: #1c1c1e; border: 1px solid var(--card-border); border-radius: 18px; padding: 20px;
-            text-align: center; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            background: var(--card-solid); border: 1px solid var(--card-border); border-radius: 18px; padding: 20px;
+            text-align: center; margin-bottom: 20px;
         }
-        .ins-days-big { font-size: 42px; font-weight: 900; margin: 10px 0; }
-        
+        .ins-days-big { font-size: 38px; font-weight: 900; margin: 8px 0; }
         .file-upload-trigger {
             background: rgba(255,255,255,0.05); border: 1px dashed rgba(255,255,255,0.2);
             border-radius: 14px; padding: 14px; text-align: center; color: var(--link-color);
-            font-weight: 600; cursor: pointer; margin-bottom: 15px; font-size: 15px; transition: background 0.2s;
+            font-weight: 600; cursor: pointer; margin-top: 12px; font-size: 14px;
         }
-        .file-upload-trigger:active { background: rgba(255,255,255,0.1); }
-        
         .insurance-image-preview {
-            width: 100%; border-radius: 14px; margin-top: 10px; border: 1px solid var(--card-border);
+            width: 100%; border-radius: 14px; margin-top: 12px; border: 1px solid var(--card-border);
             display: none; max-height: 400px; object-fit: contain; background: #000;
         }
-        
         .insurance-pdf-preview {
-            background: linear-gradient(145deg, rgba(44,44,46,0.7) 0%, rgba(28,28,30,0.5) 100%);
-            border: 1px solid var(--card-border); border-radius: 14px; padding: 20px; text-align: center; 
-            color: #fff; font-weight: 600; cursor: pointer; margin-top: 10px; display: none; transition: transform 0.2s;
+            background: linear-gradient(145deg, #2c2c2e 0%, #1c1c1e 100%);
+            border: 1px solid rgba(10, 132, 255, 0.5); border-radius: 14px; padding: 18px; text-align: center;
+            color: #fff; font-weight: 700; cursor: pointer; margin-top: 8px;
+            box-shadow: 0 4px 15px rgba(10, 132, 255, 0.18);
         }
-        .insurance-pdf-preview:active { transform: scale(0.97); }
 
-        .subtitle-archive { color: var(--hint-color); font-size: 16px; margin-bottom: 24px; font-weight: 600;}
-        .log-item-wrapper { position: relative; margin-bottom: 14px; border-radius: 18px; overflow: hidden; }
-        .log-item-wrapper.removing { transform: scale(0.8) translateY(-20px); opacity: 0; margin-bottom: -70px; transition: all 0.3s ease; }
-        
-        .swipe-delete-container {
-            position: absolute; top: 0; right: 0; width: 90px; height: 100%;
-            background-color: var(--kia-red); border-radius: 18px; display: flex; align-items: center; justify-content: center; z-index: 1;
-            cursor: pointer;
+        /* ИСТОРИЯ + АНАЛИТИКА + ПОИСК */
+        .subtitle-archive { color: var(--hint-color); font-size: 15px; margin-bottom: 12px; font-weight: 600; }
+
+        .expense-bar-wrap { margin-bottom: 16px; display: none; }
+        .expense-bar {
+            height: 10px; width: 100%; border-radius: 6px; overflow: hidden;
+            display: flex; background: #1c1c1e; gap: 2px; margin-bottom: 10px;
         }
-        .swipe-delete-icon { font-size: 24px; }
-        .log-item { 
-            background: #1c1c1e; padding: 18px; position: relative; z-index: 2; 
-            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); border-radius: 18px; border: 1px solid var(--card-border); 
+        .expense-seg { height: 100%; transition: width 0.5s ease; }
+        .expense-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 12px; color: var(--hint-color); font-weight: 600; }
+        .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+        .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+        .search-box {
+            background: #1c1c1e; border: 1px solid var(--card-border); border-radius: 12px;
+            padding: 10px 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+        }
+        .search-box input { font-size: 15px; font-weight: 500; }
+
+        .filter-chips {
+            display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin: 0 -20px 14px -20px; padding-left: 20px; padding-right: 20px;
+            scrollbar-width: none;
+        }
+        .filter-chips::-webkit-scrollbar { display: none; }
+        .chip {
+            flex: 0 0 auto; padding: 7px 13px; border-radius: 20px; font-size: 12px; font-weight: 700;
+            background: #1c1c1e; color: var(--hint-color); border: 1px solid var(--card-border); cursor: pointer; transition: all 0.2s;
+        }
+        .chip.active { background: var(--button-color); color: #fff; border-color: var(--button-color); }
+
+        .log-item-wrapper { position: relative; margin-bottom: 12px; border-radius: 16px; }
+        .log-item-wrapper.removing { transform: scale(0.85) translateY(-16px); opacity: 0; margin-bottom: -70px; transition: all 0.3s; }
+        .swipe-delete-container {
+            position: absolute; top: 0; right: 0; width: 95px; height: 100%;
+            background-color: var(--kia-red); border-radius: 16px; display: flex; align-items: center; justify-content: center; z-index: 1;
+        }
+        .swipe-delete-icon { font-size: 22px; }
+        .log-item {
+            background: var(--card-solid); padding: 16px; position: relative; z-index: 2;
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); border-radius: 16px; border: 1px solid var(--card-border);
         }
         .log-item.swiped { transform: translateX(-80px); }
-        .log-top { display: flex; justify-content: space-between; margin-bottom: 8px; align-items: baseline;}
-        .log-date { font-size: 13px; color: var(--hint-color); font-weight: 600;}
-        .log-cost { color: #ffffff; font-weight: 800; font-size: 16px;}
-        .log-part { font-weight: 700; font-size: 18px; margin-bottom: 6px; color: #ffffff; }
-        .log-details { font-size: 14px; color: var(--hint-color); font-weight: 500; line-height: 1.4; }
-
-        .about-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60%; text-align: center; }
-        .about-card-info { background: var(--card-bg); padding: 30px; border-radius: 20px; width: 90%; max-width: 320px; margin-bottom: 20px; border: 1px solid var(--card-border); backdrop-filter: blur(15px); }
-        .creator-name { color: #ffffff; font-weight: 700; }
-        .warning-text { font-size: 13px; color: var(--hint-color); margin-top: 20px; line-height: 1.5; font-weight: 500;}
-        .backup-btn { background: rgba(255,255,255,0.05); color: #ffffff; border: 1px solid rgba(255,255,255,0.2); }
-        .restore-btn { background: rgba(255,59,48,0.1); color: #ff453a; border: 1px solid rgba(255, 59, 48, 0.3); margin-top: 10px; }
-
-        .tab-bar {
-            position: fixed; bottom: 0; left: 0; width: 100%; background-color: rgba(10, 10, 12, 0.85);
-            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); display: flex; justify-content: space-around;
-            padding-top: 12px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, 0.1); z-index: 100;
+        .log-top { display: flex; justify-content: space-between; margin-bottom: 8px; align-items: center; }
+        .log-date { font-size: 12px; color: var(--hint-color); font-weight: 600; }
+        .log-mileage { font-weight: 800; font-size: 14px; color: #fff; font-variant-numeric: tabular-nums; }
+        .log-part { font-weight: 700; font-size: 17px; margin-bottom: 8px; color: #ffffff; line-height: 1.25; }
+        .log-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .cat-tag {
+            display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 8px;
+            font-size: 12px; font-weight: 700;
         }
-        .tab-btn { background: none; border: none; color: var(--hint-color); font-size: 10px; font-weight: 600; display: flex; flex-direction: column; align-items: center; flex: 1; transition: color 0.2s;}
+        .log-notes { font-size: 13px; color: var(--hint-color); margin-top: 6px; font-weight: 500; }
+        .log-cost { color: #ffffff; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
+
+        /* О ПРОГРАММЕ */
+        .about-container { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 10px; }
+        .about-card-info { background: var(--card-solid); padding: 26px; border-radius: 20px; width: 100%; max-width: 360px; border: 1px solid var(--card-border); }
+        .warning-text { font-size: 12px; color: var(--hint-color); margin-top: 16px; line-height: 1.45; }
+
+        /* НИЖНЕЕ МЕНЮ */
+        .tab-bar {
+            position: fixed; bottom: 0; left: 0; width: 100%; background-color: rgba(12, 12, 14, 0.9);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); display: flex; justify-content: space-around;
+            padding-top: 10px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, 0.1); z-index: 100;
+        }
+        .tab-btn { background: none; border: none; color: var(--hint-color); font-size: 10px; font-weight: 600; display: flex; flex-direction: column; align-items: center; flex: 1; cursor: pointer; }
         .tab-btn.active { color: var(--button-color); }
-        .tab-icon { font-size: 24px; margin-bottom: 4px; transition: transform 0.2s;}
-        .tab-btn.active .tab-icon { transform: scale(1.15) translateY(-2px); }
-        
-        .screen { display: none; opacity: 0; transform: translateY(8px); transition: opacity 0.25s ease, transform 0.25s ease; }
+        .tab-icon { font-size: 22px; margin-bottom: 3px; transition: transform 0.2s; }
+        .tab-btn.active .tab-icon { transform: scale(1.18) translateY(-2px); }
+
+        .screen { display: none; opacity: 0; transform: translateY(8px); transition: opacity 0.25s, transform 0.25s; }
         .screen.active { display: block; opacity: 1; transform: translateY(0); }
         #file-import-input, #ins-file-hidden { display: none; }
+
+        /* НАТИВНЫЕ ШТОРКИ (BOTTOM SHEET) */
+        .sheet-backdrop {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+            display: flex; align-items: flex-end; justify-content: center;
+        }
+        .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+        .sheet-panel {
+            width: 100%; max-width: 500px; max-height: 86vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+            background: #141416; border-top-left-radius: 24px; border-top-right-radius: 24px;
+            border-top: 1px solid rgba(255,255,255,0.14); padding: 12px 20px calc(24px + env(safe-area-inset-bottom)) 20px;
+            transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .sheet-backdrop.open .sheet-panel { transform: translateY(0); }
+        .sheet-handle { width: 40px; height: 4px; background: rgba(255,255,255,0.25); border-radius: 2px; margin: 0 auto 14px auto; }
+        .sheet-title { font-size: 20px; font-weight: 800; margin: 0 0 16px 0; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+        .sheet-close { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+
+        .mini-card {
+            background: #1e1e20; border: 1px solid var(--card-border); border-radius: 14px;
+            padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        }
+        .mini-card.active-car { border-color: var(--button-color); background: rgba(10, 132, 255, 0.12); }
+        .copy-btn {
+            background: rgba(10, 132, 255, 0.18); color: var(--link-color); border: none; border-radius: 8px;
+            padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+        }
+        .del-small-btn {
+            background: rgba(255, 59, 48, 0.15); color: var(--kia-red); border: none; border-radius: 8px;
+            padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+        }
+        .fuel-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+        .fuel-stat-box { background: #1e1e20; border: 1px solid var(--card-border); border-radius: 14px; padding: 14px; text-align: center; }
+        .fuel-stat-num { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+        .fuel-stat-lbl { font-size: 11px; color: var(--hint-color); font-weight: 700; text-transform: uppercase; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        .toast {
+            position: fixed; top: calc(16px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%) translateY(-80px);
+            background: rgba(44, 44, 46, 0.95); color: #fff; padding: 10px 18px; border-radius: 20px;
+            font-size: 14px; font-weight: 700; border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45); z-index: 500; transition: transform 0.25s ease; pointer-events: none;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
     </style>
 </head>
 <body>
 
+    <div id="toast" class="toast">Скопировано</div>
     <input type="file" id="file-import-input" accept=".json, .txt, text/plain, application/json" onchange="handleFileImport(event)">
 
     <!-- ЭКРАН 1: ГАРАЖ -->
     <div id="screen-garage" class="screen active content">
         <div class="app-header-container animate-in" id="anim-header">
-            <img src="car.JPG" onerror="this.style.display='none'" class="app-header-bg" alt="Kia Cerato">
+            <img id="car-bg-img" src="car.JPG" onerror="this.style.display='none'" class="app-header-bg" alt="Auto">
             <div class="app-header-overlay"></div>
+
+            <div class="header-top-bar">
+                <div class="garage-pill" onclick="openGarageSheet()">
+                    <span>🚗</span><span id="garage-pill-text">Гараж</span><span>▾</span>
+                </div>
+                <div class="passport-pill" onclick="openPassportSheet()">
+                    <span>🪪</span><span>Паспорт и артикулы</span>
+                </div>
+            </div>
+
             <div class="app-header-content">
-                <h1>Kia Cerato 1</h1>
+                <h1 id="car-title-text" onclick="openPassportSheet()">Kia Cerato 1</h1>
                 <div class="car-info-row">
-                    <div class="license-plate" onclick="editPlate()">
+                    <div class="license-plate" onclick="openPlateSheet()">
                         <div class="plate-number" id="plate-text">А 463 РН</div>
                         <div class="plate-region">
                             <div class="region-code" id="region-text">82</div>
-                            <div class="plate-flag">RUS <span class="flag-icon">🇷🇺</span></div>
+                            <div class="plate-flag">RUS <span>🇷🇺</span></div>
                         </div>
                     </div>
-                    <div class="odometer-badge" onclick="editOdometer()">
+                    <div class="odometer-badge" onclick="openOdometerSheet()">
                         <span class="odometer-icon">km</span>
                         <span id="header-odometer">0</span>
                     </div>
@@ -235,125 +362,136 @@
             </div>
         </div>
 
-        <div class="widgets-container">
-            <div class="service-widget animate-in" id="oil-widget" onclick="editOilSettings()" style="transition-delay: 0.05s;">
-                <div class="service-header"> <span class="service-title">Масло</span> <span class="service-icon">💧</span> </div>
-                <div class="service-left-big" id="oil-remaining-text">--</div>
-                <div class="service-left-label">осталось км</div>
-                <div class="service-target" id="oil-next-text">След: --</div>
-                <div class="service-last-km" id="oil-last-text">Замена: --</div>
-                <div class="service-progress-bg"><div class="service-progress-fill" id="oil-progress"></div></div>
-            </div>
+        <div class="widgets-carousel animate-in" id="widgets-carousel" style="transition-delay: 0.1s;"></div>
 
-            <div class="service-widget animate-in" id="grm-widget" onclick="editGrmSettings()" style="transition-delay: 0.1s;">
-                <div class="service-header"> <span class="service-title">ГРМ</span> <span class="service-icon">⚙️</span> </div>
-                <div class="service-left-big" id="grm-remaining-text">--</div>
-                <div class="service-left-label">осталось км</div>
-                <div class="service-target" id="grm-next-text">След: --</div>
-                <div class="service-last-km" id="grm-last-text">Замена: --</div>
-                <div class="service-progress-bg"><div class="service-progress-fill" id="grm-progress"></div></div>
-            </div>
-        </div>
-
-        <div class="insurance-banner animate-in" id="garage-ins-banner" onclick="switchTab('insurance')" style="transition-delay: 0.15s;">
-            <div class="ins-banner-left">
-                <span class="ins-banner-icon">🛡️</span>
-                <div class="ins-banner-text">
-                    <div class="ins-banner-title">ОСАГО</div>
-                    <div class="ins-banner-sub" id="garage-ins-sub">Не настроена</div>
+        <div class="quick-banners animate-in" id="anim-banners" style="transition-delay: 0.18s;">
+            <div class="dash-banner" id="garage-ins-banner" onclick="switchTab('insurance')">
+                <div class="banner-left">
+                    <span class="banner-icon">🛡️</span>
+                    <div>
+                        <div class="banner-title">ОСАГО</div>
+                        <div class="banner-sub" id="garage-ins-sub">Нажмите, чтобы настроить</div>
+                    </div>
+                </div>
+                <div class="banner-right">
+                    <span class="banner-val" id="garage-ins-days">--</span>
+                    <span class="banner-arrow">›</span>
                 </div>
             </div>
-            <div class="ins-banner-right">
-                <span class="ins-banner-days" id="garage-ins-days">--</span>
-                <span class="ins-banner-arrow">›</span>
+
+            <div class="dash-banner" id="garage-fuel-banner" onclick="openFuelSheet()">
+                <div class="banner-left">
+                    <span class="banner-icon">⛽</span>
+                    <div>
+                        <div class="banner-title">Топливо</div>
+                        <div class="banner-sub" id="garage-fuel-sub">Добавить заправку</div>
+                    </div>
+                </div>
+                <div class="banner-right">
+                    <span class="banner-val" id="garage-fuel-avg">--</span>
+                    <span class="banner-arrow">›</span>
+                </div>
             </div>
         </div>
 
-        <div class="input-form-container animate-in" id="anim-form" style="transition-delay: 0.2s;">
-            <div class="input-row"> <label>ПРОБЕГ (КМ)</label> <input type="number" id="inp-mileage" placeholder="295000"> </div>
+        <div class="input-form-container animate-in" id="anim-form" style="transition-delay: 0.25s;">
+            <div class="section-heading" id="form-heading">Новая запись</div>
+            <div class="grid-2">
+                <div class="input-row"> <label>ПРОБЕГ (КМ)</label> <input type="number" id="inp-mileage" placeholder="300000"> </div>
+                <div class="input-row"> <label>СТОИМОСТЬ (₽)</label> <input type="number" id="inp-cost" placeholder="0"> </div>
+            </div>
             <div class="input-row">
                 <label>КАТЕГОРИЯ</label>
                 <select id="inp-category">
-                    <option value="ТО">ТО (Масло/Фильтры)</option>
-                    <option value="Двигатель">Двигатель / ГРМ</option>
-                    <option value="Подвеска">Подвеска</option>
-                    <option value="Тормоза">Тормозная система</option>
-                    <option value="Электрика">Электрика</option>
-                    <option value="Кузов">Кузов / Салон</option>
-                    <option value="Шины">Шины / Диски</option>
-                    <option value="Другое">Другое</option>
+                    <option value="ТО">🛢 ТО (Масло/Фильтры)</option>
+                    <option value="Двигатель">⚙️ Двигатель / ГРМ</option>
+                    <option value="Подвеска">🔩 Подвеска</option>
+                    <option value="Тормоза">🛑 Тормозная система</option>
+                    <option value="Электрика">⚡ Электрика</option>
+                    <option value="Кузов">🚘 Кузов / Салон</option>
+                    <option value="Шины">🛞 Шины / Диски</option>
+                    <option value="Другое">📦 Другое</option>
                 </select>
             </div>
-            <div class="input-row"> <label>НАЗВАНИЕ РАБОТ</label> <input type="text" id="inp-title" placeholder="Например: Замена масла"> </div>
-            <div class="input-row"> <label>СТОИМОСТЬ (₽)</label> <input type="number" id="inp-cost" placeholder="0"> </div>
-            <div class="input-row"> <label>ЗАМЕТКИ</label> <input type="text" id="inp-notes" placeholder="Бренд, артикул, СТО..."> </div>
+            <div class="input-row"> <label>НАЗВАНИЕ РАБОТ</label> <input type="text" id="inp-title" placeholder="Например: Замена масла ZIC 5W-40"> </div>
+            <div class="input-row"> <label>ЗАМЕТКИ / АРТИКУЛЫ</label> <input type="text" id="inp-notes" placeholder="Бренд, артикул, СТО..."> </div>
             <button id="visible-save-btn" class="page-save-btn" onclick="saveRecord()">СОХРАНИТЬ ЗАПИСЬ</button>
+            <button id="cancel-edit-btn" class="page-save-btn btn-secondary" style="display:none; margin-top:4px;" onclick="cancelEdit()">ОТМЕНИТЬ РЕДАКТИРОВАНИЕ</button>
         </div>
     </div>
 
     <!-- ЭКРАН 2: СТРАХОВКА -->
     <div id="screen-insurance" class="screen content">
-        <h1 style="font-size:32px; margin-bottom:20px;">Страховка</h1>
-        
+        <h1 style="font-size:30px; margin-bottom:18px;">Страховка</h1>
         <div class="insurance-status-card" id="ins-card-badge">
-            <div style="font-size:14px; text-transform:uppercase; letter-spacing:1px; font-weight:800; color:var(--hint-color);" id="ins-status-title">Статус полиса</div>
+            <div style="font-size:12px; text-transform:uppercase; letter-spacing:1px; font-weight:800; color:var(--hint-color);" id="ins-status-title">Статус полиса</div>
             <div class="ins-days-big" id="ins-days-text">Не настроена</div>
             <div style="font-size:13px; font-weight:600; color:var(--hint-color);" id="ins-date-subtext">Укажите данные ниже</div>
         </div>
 
-        <div style="font-size:18px; font-weight:800; margin-bottom:12px; letter-spacing:0.3px;">Данные полиса</div>
-        <div class="input-form-container">
-            <div class="input-row">
-                <label>Дата окончания страховки</label>
-                <input type="date" id="ins-exp-date" onchange="saveInsurance()">
-            </div>
-            <div class="input-row">
-                <label>Страховая компания</label>
-                <input type="text" id="ins-company" placeholder="Например: Ингосстрах" oninput="saveInsurance()">
-            </div>
-            <div class="input-row">
-                <label>Номер полиса</label>
-                <input type="text" id="ins-number" placeholder="ХХХ № 0000000000" oninput="saveInsurance()">
-            </div>
-            
-            <input type="file" id="ins-file-hidden" accept="image/*, application/pdf" onchange="processInsuranceFile(event)">
-            <div class="file-upload-trigger" onclick="document.getElementById('ins-file-hidden').click()">
-                📄 Загрузить полис (Фото или PDF)
-            </div>
-            
-            <img id="ins-preview" class="insurance-image-preview" alt="Бланк страховки">
-            
-            <div id="ins-pdf-preview" class="insurance-pdf-preview" onclick="openPdf()">
-                📄 Полис загружен (PDF)<br>
-                <span style="font-size: 12px; color: var(--hint-color); font-weight:500;">Нажмите, чтобы просмотреть или поделиться</span>
-            </div>
+        <div class="section-heading">Данные полиса</div>
+        <div class="input-row">
+            <label>Дата окончания страховки</label>
+            <input type="date" id="ins-exp-date" onchange="saveInsurance()">
         </div>
+        <div class="input-row">
+            <label>Страховая компания</label>
+            <input type="text" id="ins-company" placeholder="Например: Ингосстрах" oninput="saveInsurance()">
+        </div>
+        <div class="input-row">
+            <label>Номер полиса</label>
+            <input type="text" id="ins-number" placeholder="ХХХ 0000000000" oninput="saveInsurance()">
+        </div>
+
+        <div class="section-heading" style="margin-top:20px;">Документ</div>
+        <div class="insurance-pdf-preview" onclick="openServerPolicy()">
+            📄 Открыть <span id="policy-filename-label">policy.pdf</span><br>
+            <span style="font-size: 12px; color: var(--hint-color); font-weight:500;">Прямой доступ с GitHub</span>
+        </div>
+
+        <input type="file" id="ins-file-hidden" accept="image/*" onchange="processInsurancePhoto(event)">
+        <div class="file-upload-trigger" onclick="document.getElementById('ins-file-hidden').click()">
+            📷 Или загрузить фото/скриншот бланка
+        </div>
+        <img id="ins-preview" class="insurance-image-preview" alt="Бланк страховки">
     </div>
 
     <!-- ЭКРАН 3: ИСТОРИЯ -->
     <div id="screen-archive" class="screen content">
-        <h1 style="font-size:32px;">История</h1>
+        <h1 style="font-size:30px; margin-bottom:6px;">История</h1>
         <div class="subtitle-archive" id="total-spent">Всего потрачено: 0 ₽</div>
+
+        <div class="expense-bar-wrap" id="expense-bar-wrap">
+            <div class="expense-bar" id="expense-bar"></div>
+            <div class="expense-legend" id="expense-legend"></div>
+        </div>
+
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="search-logs" placeholder="Поиск (напр. Mando, фильтр, свечи)..." oninput="renderLogs()">
+        </div>
+
+        <div class="filter-chips" id="filter-chips"></div>
         <div id="logs-container"></div>
     </div>
 
     <!-- ЭКРАН 4: ИНФО -->
     <div id="screen-about" class="screen content">
-        <h1 style="font-size:32px;">О программе</h1>
+        <h1 style="font-size:30px; margin-bottom:18px;">О программе</h1>
         <div class="about-container">
             <div class="about-card-info">
-                <div style="font-size:22px; font-weight:800; margin-bottom:6px; color:#fff;">Версия 20.0</div>
-                <div style="color:var(--button-color); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:20px;">TMA Engine & Fixes</div>
-                <div style="color:var(--text-color); font-size:14px; font-weight:600;">Создатель: <span class="creator-name">romerioyalta</span></div>
-                <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin: 20px 0;">
-                <button class="page-save-btn backup-btn" onclick="exportToFile()">📤 Резервная копия</button>
-                <button class="page-save-btn restore-btn" onclick="triggerFileInput()">📥 Восстановить из файла</button>
-                <p class="warning-text">Файл бэкапа сохраняет историю ремонта, настройки масла, ГРМ и прикрепленный бланк страховки.</p>
+                <div style="font-size:22px; font-weight:800; margin-bottom:4px; color:#fff;">Версия 20.1</div>
+                <div style="color:var(--button-color); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:16px;">Pro Garage</div>
+                <div style="color:var(--text-color); font-size:14px; font-weight:600;">Создатель: <span style="font-weight:800;">romerioyalta</span></div>
+                <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin: 18px 0;">
+                <button class="page-save-btn btn-secondary" onclick="exportToFile()">📤 Резервная копия (Все авто)</button>
+                <button class="page-save-btn btn-danger" onclick="triggerFileInput()">📥 Восстановить из файла</button>
+                <p class="warning-text">В файл бэкапа сохраняются все автомобили, история ремонтов, кастомные расходники, паспорт, артикулы, топливо и страховки.</p>
             </div>
         </div>
     </div>
 
-    <!-- ТАББАР -->
+    <!-- НИЖНЕЕ МЕНЮ -->
     <div class="tab-bar">
         <button class="tab-btn active" onclick="switchTab('garage')"><span class="tab-icon">🛠</span><span>Гараж</span></button>
         <button class="tab-btn" onclick="switchTab('insurance')"><span class="tab-icon">🛡️</span><span>Страховка</span></button>
@@ -361,88 +499,210 @@
         <button class="tab-btn" onclick="switchTab('about')"><span class="tab-icon">ℹ️</span><span>Инфо</span></button>
     </div>
 
-    <script>
-        const tg = window.Telegram?.WebApp || {
-            expand: () => {},
-            ready: () => {},
-            setHeaderColor: () => {},
-            setBackgroundColor: () => {},
-            enableClosingConfirmation: () => {},
-            HapticFeedback: { selectionChanged: () => {}, notificationOccurred: () => {} },
-            showPopup: (opt, cb) => { alert(opt.message || opt.title); if(cb) cb('ok'); },
-            showConfirm: (msg, cb) => { const r = confirm(msg); if(cb) cb(r); },
-            openLink: (url) => window.open(url, '_blank')
-        };
+    <!-- УНИВЕРСАЛЬНАЯ ШТОРКА -->
+    <div class="sheet-backdrop" id="sheet-backdrop" onclick="closeSheet(event)">
+        <div class="sheet-panel" id="sheet-panel" onclick="event.stopPropagation()">
+            <div class="sheet-handle"></div>
+            <div class="sheet-title">
+                <span id="sheet-title-text">Заголовок</span>
+                <button class="sheet-close" onclick="closeSheet()">✕</button>
+            </div>
+            <div id="sheet-body"></div>
+        </div>
+    </div>
 
+    <script>
+        const tg = window.Telegram.WebApp;
         tg.expand();
-        tg.ready();
         tg.setHeaderColor('#000000');
         tg.setBackgroundColor('#000000');
-        if (tg.enableClosingConfirmation) tg.enableClosingConfirmation();
-        
-        const STORAGE_KEY = 'kia_tg_log_v2';
-        const PLATE_KEY = 'kia_plate_number';
-        const OIL_KEY = 'kia_oil_config_v3';
-        const GRM_KEY = 'kia_grm_config_v1';
-        const ODO_KEY = 'kia_current_odometer';
-        const INS_KEY = 'kia_ins_config_v1';
 
-        function safeStorageSet(key, value) {
+        const DB_KEY = 'kia_garage_v20';
+        const CAT_META = {
+            'ТО':        { icon: '🛢', color: '#ffd60a', bg: 'rgba(255, 214, 10, 0.16)' },
+            'Двигатель': { icon: '⚙️', color: '#ff9f0a', bg: 'rgba(255, 159, 10, 0.16)' },
+            'Подвеска':  { icon: '🔩', color: '#0a84ff', bg: 'rgba(10, 132, 255, 0.16)' },
+            'Тормоза':   { icon: '🛑', color: '#ff453a', bg: 'rgba(255, 69, 58, 0.16)' },
+            'Электрика': { icon: '⚡', color: '#bf5af2', bg: 'rgba(191, 90, 242, 0.16)' },
+            'Кузов':     { icon: '🚘', color: '#64d2ff', bg: 'rgba(100, 210, 255, 0.16)' },
+            'Шины':      { icon: '🛞', color: '#32d74b', bg: 'rgba(50, 215, 75, 0.16)' },
+            'Другое':    { icon: '📦', color: '#98989d', bg: 'rgba(152, 152, 157, 0.16)' }
+        };
+
+        let db = loadOrMigrateDB();
+        let editingId = null;
+        let activeFilterCat = 'Все';
+
+        function createDefaultCar(id, name, photo, policyFile) {
+            return {
+                id: id,
+                name: name || 'Новое авто',
+                photo: photo || '',
+                policyFile: policyFile || 'policy.pdf',
+                plateNum: 'А 000 АА',
+                plateReg: '82',
+                odometer: 0,
+                widgets: [
+                    { id: 'oil', title: 'Масло', icon: '💧', lastKm: 0, interval: 7000, locked: true },
+                    { id: 'grm', title: 'ГРМ', icon: '⚙️', lastKm: 0, interval: 50000, locked: true }
+                ],
+                logs: [],
+                insurance: { expDate: '', company: '', number: '', photo: '' },
+                passport: { vin: '', engine: '', oilSpec: '', fluids: '', tires: '', wipers: '' },
+                parts: [],
+                fuelLogs: []
+            };
+        }
+
+        function ensureCarSchema(car) {
+            if (!Array.isArray(car.widgets) || car.widgets.length === 0) {
+                car.widgets = [
+                    { id: 'oil', title: 'Масло', icon: '💧', lastKm: 0, interval: 7000, locked: true },
+                    { id: 'grm', title: 'ГРМ', icon: '⚙️', lastKm: 0, interval: 50000, locked: true }
+                ];
+            }
+            if (!Array.isArray(car.logs)) car.logs = [];
+            if (!car.insurance) car.insurance = { expDate: '', company: '', number: '', photo: '' };
+            if (!car.passport) car.passport = { vin: '', engine: '', oilSpec: '', fluids: '', tires: '', wipers: '' };
+            if (!Array.isArray(car.parts)) car.parts = [];
+            if (!Array.isArray(car.fuelLogs)) car.fuelLogs = [];
+            return car;
+        }
+
+        function loadOrMigrateDB() {
+            const raw = localStorage.getItem(DB_KEY);
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.cars) && parsed.cars.length > 0) {
+                        parsed.cars.forEach(ensureCarSchema);
+                        return parsed;
+                    }
+                } catch (e) {}
+            }
+
+            const oldLogs = JSON.parse(localStorage.getItem('kia_tg_log_v2')) || [];
+            const oldOil = JSON.parse(localStorage.getItem('kia_oil_config_v3')) || { lastKm: 0, interval: 7000 };
+            const oldGrm = JSON.parse(localStorage.getItem('kia_grm_config_v1')) || { lastKm: 0, interval: 50000 };
+            const oldIns = JSON.parse(localStorage.getItem('kia_ins_config_v1')) || { expDate: '', company: '', number: '', photo: '' };
+            const oldOdo = parseInt(localStorage.getItem('kia_current_odometer')) || (oldLogs.length > 0 ? parseInt(oldLogs[0].mileage) : 0);
+            const oldPlate = (localStorage.getItem('kia_plate_number') || 'А 463 РН|82').split('|');
+
+            const car1 = createDefaultCar('car_1', 'Kia Cerato 1', 'car.JPG', 'policy.pdf');
+            car1.plateNum = oldPlate[0] || 'А 463 РН';
+            car1.plateReg = oldPlate[1] || '82';
+            car1.odometer = isNaN(oldOdo) ? 0 : oldOdo;
+            car1.widgets[0].lastKm = parseInt(oldOil.lastKm) || 0;
+            car1.widgets[0].interval = parseInt(oldOil.interval) || 7000;
+            car1.widgets[1].lastKm = parseInt(oldGrm.lastKm) || 0;
+            car1.widgets[1].interval = parseInt(oldGrm.interval) || 50000;
+            car1.logs = oldLogs;
+            car1.insurance = oldIns;
+
+            const newDb = { activeCarId: 'car_1', cars: [car1] };
+            try { localStorage.setItem(DB_KEY, JSON.stringify(newDb)); } catch (e) {}
+            return newDb;
+        }
+
+        function saveDB() {
             try {
-                localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+                localStorage.setItem(DB_KEY, JSON.stringify(db));
                 return true;
             } catch (e) {
-                console.error("Storage full or blocked", e);
-                tg.showPopup({title: 'Ошибка памяти', message: 'Хранилище переполнено. Удалите тяжелые фото бланков или старые файлы.'});
+                showToast('Память переполнена! Удалите лишние фото.');
                 return false;
             }
         }
 
-        function safeStorageGet(key, defaultVal) {
-            try {
-                const item = localStorage.getItem(key);
-                return item ? JSON.parse(item) : defaultVal;
-            } catch (e) {
-                return defaultVal;
+        function getCar() {
+            return ensureCarSchema(db.cars.find(c => c.id === db.activeCarId) || db.cars[0]);
+        }
+
+        function fmt(n) {
+            return new Intl.NumberFormat('ru-RU').format(Math.round(n || 0));
+        }
+
+        function showToast(text) {
+            const t = document.getElementById('toast');
+            t.innerText = text;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 1900);
+        }
+
+        function copyText(text) {
+            if (!text || !text.trim()) { showToast('Поле пустое'); return; }
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    tg.HapticFeedback.notificationOccurred('success');
+                    showToast('Скопировано: ' + text);
+                }).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
             }
         }
 
-        let logs = safeStorageGet(STORAGE_KEY, []);
-        let oilConfig = safeStorageGet(OIL_KEY, { lastKm: 0, interval: 7000 });
-        let grmConfig = safeStorageGet(GRM_KEY, { lastKm: 0, interval: 50000 });
-        let insConfig = safeStorageGet(INS_KEY, { expDate: '', company: '', number: '', photo: '' });
-        let currentOdometer = parseInt(localStorage.getItem(ODO_KEY), 10) || (logs.length > 0 ? parseInt(logs[0].mileage, 10) : 0);
-        let editingId = null;
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            document.execCommand('copy'); document.body.removeChild(ta);
+            showToast('Скопировано: ' + text);
+        }
 
-        const numFmt = new Intl.NumberFormat('ru-RU');
+        // Закрытие свайпнутых карточек при клике снаружи
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.log-item-wrapper')) {
+                document.querySelectorAll('.log-item.swiped').forEach(i => i.classList.remove('swiped'));
+            }
+        });
+
+        function refreshAllUI(animateOdo = false) {
+            const car = getCar();
+            document.getElementById('car-title-text').innerText = car.name;
+            document.getElementById('garage-pill-text').innerText = db.cars.length > 1 ? `${car.name} (${db.cars.length})` : car.name;
+            document.getElementById('plate-text').innerText = car.plateNum;
+            document.getElementById('region-text').innerText = car.plateReg;
+            document.getElementById('policy-filename-label').innerText = car.policyFile || 'policy.pdf';
+
+            const bg = document.getElementById('car-bg-img');
+            if (car.photo) {
+                bg.style.display = 'block';
+                bg.src = car.photo;
+            } else {
+                bg.style.display = 'none';
+            }
+
+            if (animateOdo) {
+                animateValue('header-odometer', 0, car.odometer, 900);
+            } else {
+                document.getElementById('header-odometer').innerText = fmt(car.odometer);
+            }
+
+            if (!editingId) document.getElementById('inp-mileage').value = car.odometer || '';
+
+            renderWidgets();
+            loadInsuranceForm();
+            updateFuelBanner();
+            renderFilterChips();
+            renderLogs();
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
-            loadPlate();
-            updateOilWidget();
-            updateGrmWidget();
-            loadInsuranceForm();
-            document.getElementById('inp-mileage').value = currentOdometer;
-
-            setTimeout(() => document.getElementById('anim-header')?.classList.add('visible'), 30);
-            setTimeout(() => document.getElementById('oil-widget')?.classList.add('visible'), 90);
-            setTimeout(() => document.getElementById('grm-widget')?.classList.add('visible'), 150);
-            setTimeout(() => document.getElementById('garage-ins-banner')?.classList.add('visible'), 210);
-            setTimeout(() => document.getElementById('anim-form')?.classList.add('visible'), 270);
-            animateValue("header-odometer", 0, currentOdometer, 800);
+            refreshAllUI(true);
+            setTimeout(() => document.getElementById('anim-header').classList.add('visible'), 50);
+            setTimeout(() => document.getElementById('widgets-carousel').classList.add('visible'), 150);
+            setTimeout(() => document.getElementById('anim-banners').classList.add('visible'), 220);
+            setTimeout(() => document.getElementById('anim-form').classList.add('visible'), 300);
         });
 
         function animateValue(id, start, end, duration) {
             const obj = document.getElementById(id);
-            if (!obj) return;
-            if (start === end) { obj.innerText = numFmt.format(end); return; }
+            if (start === end) { obj.innerText = fmt(end); return; }
             const startTime = performance.now();
-            function step(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                const current = Math.floor(progress * (end - start) + start);
-                obj.innerText = numFmt.format(current);
+            function step(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const val = Math.round(start + (end - start) * (1 - Math.pow(1 - progress, 3)));
+                obj.innerText = fmt(val);
                 if (progress < 1) requestAnimationFrame(step);
-                else obj.innerText = numFmt.format(end);
             }
             requestAnimationFrame(step);
         }
@@ -452,55 +712,718 @@
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
             tg.HapticFeedback.selectionChanged();
 
-            const tabMap = {
-                'garage': { screen: 'screen-garage', index: 0, onOpen: () => {
-                    updateButtonsState(); updateOilWidget(); updateGrmWidget();
-                    if (!editingId) document.getElementById('inp-mileage').value = currentOdometer;
-                }},
-                'insurance': { screen: 'screen-insurance', index: 1, onOpen: () => updateInsuranceWidget() },
-                'archive': { screen: 'screen-archive', index: 2, onOpen: () => { exitEditMode(); renderLogs(); }},
-                'about': { screen: 'screen-about', index: 3, onOpen: () => exitEditMode() }
-            };
+            const map = { garage: 0, insurance: 1, archive: 2, about: 3 };
+            document.getElementById('screen-' + tab).classList.add('active');
+            document.querySelectorAll('.tab-btn')[map[tab]].classList.add('active');
 
-            const selected = tabMap[tab];
-            if (!selected) return;
-
-            document.getElementById(selected.screen)?.classList.add('active');
-            document.querySelectorAll('.tab-btn')[selected.index]?.classList.add('active');
-            selected.onOpen();
+            if (tab === 'garage') {
+                renderWidgets(); updateInsuranceWidget(); updateFuelBanner();
+            } else if (tab === 'insurance') {
+                loadInsuranceForm();
+            } else if (tab === 'archive') {
+                exitEditMode(); renderFilterChips(); renderLogs();
+            } else {
+                exitEditMode();
+            }
         }
 
-        // --- ЛОГИКА СТРАХОВКИ ---
-        function loadInsuranceForm() {
-            document.getElementById('ins-exp-date').value = insConfig.expDate || '';
-            document.getElementById('ins-company').value = insConfig.company || '';
-            document.getElementById('ins-number').value = insConfig.number || '';
-            
-            const previewImg = document.getElementById('ins-preview');
-            const previewPdf = document.getElementById('ins-pdf-preview');
-            previewImg.style.display = 'none';
-            previewPdf.style.display = 'none';
+        function openSheet(title, htmlContent) {
+            document.getElementById('sheet-title-text').innerText = title;
+            document.getElementById('sheet-body').innerHTML = htmlContent;
+            document.getElementById('sheet-backdrop').classList.add('open');
+            tg.HapticFeedback.impactOccurred('light');
+        }
 
-            if (insConfig.photo) {
-                if (insConfig.photo.startsWith('data:application/pdf')) {
-                    previewPdf.style.display = 'block';
-                } else {
-                    previewImg.src = insConfig.photo;
-                    previewImg.style.display = 'block';
+        function closeSheet(e) {
+            if (e && e.target !== document.getElementById('sheet-backdrop')) return;
+            document.getElementById('sheet-backdrop').classList.remove('open');
+        }
+
+        /* КАРУСЕЛЬ РАСХОДНИКОВ */
+        function renderWidgets() {
+            const car = getCar();
+            const container = document.getElementById('widgets-carousel');
+            container.innerHTML = '';
+
+            car.widgets.forEach(w => {
+                const lastKm = parseInt(w.lastKm) || 0;
+                const interval = parseInt(w.interval) || 10000;
+                const nextKm = lastKm + interval;
+                const remaining = nextKm - car.odometer;
+                let pct = lastKm === 0 ? 0 : Math.max(0, Math.min(100, (remaining / interval) * 100));
+
+                let barColor = 'var(--green-color)';
+                if (pct <= 15) barColor = 'var(--kia-red)';
+                else if (pct <= 35) barColor = 'var(--yellow-color)';
+
+                const isDanger = lastKm > 0 && remaining <= 0;
+                const bigText = lastKm === 0 ? 'Нажать' : (remaining <= 0 ? 'МЕНЯЙ' : fmt(remaining));
+                const bigColor = isDanger ? 'var(--kia-red)' : '#ffffff';
+
+                const card = document.createElement('div');
+                card.className = 'service-widget' + (isDanger ? ' danger-pulse-card' : '');
+                card.onclick = () => openWidgetSheet(w.id);
+                card.innerHTML = `
+                    <div class="service-header">
+                        <span class="service-title">${escapeHtml(w.title)}</span>
+                        <span class="service-icon">${w.icon || '🔧'}</span>
+                    </div>
+                    <div class="service-left-big" style="color:${bigColor}">${bigText}</div>
+                    <div class="service-left-label">${lastKm === 0 ? 'настроить' : 'осталось км'}</div>
+                    <div class="service-target">${lastKm === 0 ? '' : 'След: ' + fmt(nextKm)}</div>
+                    <div class="service-last-km">${lastKm === 0 ? 'Интервал: ' + fmt(interval) : 'Замена: ' + fmt(lastKm)}</div>
+                    <div class="service-progress-bg">
+                        <div class="service-progress-fill" style="width:${pct}%; background-color:${barColor};"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            const addCard = document.createElement('div');
+            addCard.className = 'add-widget-card';
+            addCard.onclick = () => openWidgetSheet(null);
+            addCard.innerHTML = `<span class="add-widget-plus">+</span><span>Добавить<br>расходник</span>`;
+            container.appendChild(addCard);
+        }
+
+        function openWidgetSheet(widgetId) {
+            const car = getCar();
+            const w = widgetId ? car.widgets.find(x => x.id === widgetId) : null;
+            const isNew = !w;
+            const icons = ['💧', '⚙️', '🔥', '🛑', '❄️', '🛞', '🔋', '🌬️', '🔧'];
+            const iconOptions = icons.map(ic => `<option value="${ic}" ${w && w.icon === ic ? 'selected' : ''}>${ic}</option>`).join('');
+
+            openSheet(isNew ? 'Новый расходник' : `Настройка: ${w.title}`, `
+                <div class="grid-2">
+                    <div class="input-row">
+                        <label>НАЗВАНИЕ</label>
+                        <input type="text" id="sh-w-title" value="${w ? escapeHtml(w.title) : ''}" placeholder="Свечи / КПП">
+                    </div>
+                    <div class="input-row">
+                        <label>ИКОНКА</label>
+                        <select id="sh-w-icon">${iconOptions}</select>
+                    </div>
+                </div>
+                <div class="input-row">
+                    <label>ПРОБЕГ ПОСЛЕДНЕЙ ЗАМЕНЫ (КМ)</label>
+                    <input type="number" id="sh-w-last" value="${w && w.lastKm ? w.lastKm : ''}" placeholder="${car.odometer || 295000}">
+                </div>
+                <div class="input-row">
+                    <label>ИНТЕРВАЛ ЗАМЕНЫ (КМ)</label>
+                    <input type="number" id="sh-w-int" value="${w ? w.interval : 15000}" placeholder="10000">
+                </div>
+                <button class="page-save-btn" onclick="saveWidgetFromSheet('${widgetId || ''}')">СОХРАНИТЬ</button>
+                ${!isNew ? `<button class="page-save-btn btn-secondary" onclick="quickResetWidget('${widgetId}')">✅ Заменено сегодня (${fmt(car.odometer)} км)</button>` : ''}
+                ${!isNew && !w.locked ? `<button class="page-save-btn btn-danger" onclick="deleteWidget('${widgetId}')">🗑 Удалить виджет</button>` : ''}
+            `);
+        }
+
+        function saveWidgetFromSheet(widgetId) {
+            const car = getCar();
+            const title = document.getElementById('sh-w-title').value.trim();
+            const icon = document.getElementById('sh-w-icon').value;
+            const lastKm = parseInt(document.getElementById('sh-w-last').value) || 0;
+            const interval = parseInt(document.getElementById('sh-w-int').value) || 10000;
+
+            if (!title) { showToast('Введите название'); return; }
+
+            if (widgetId) {
+                const w = car.widgets.find(x => x.id === widgetId);
+                if (w) { w.title = title; w.icon = icon; w.lastKm = lastKm; w.interval = interval; }
+            } else {
+                car.widgets.push({ id: 'w_' + Date.now(), title, icon, lastKm, interval, locked: false });
+            }
+            saveDB(); renderWidgets(); closeSheet();
+            tg.HapticFeedback.notificationOccurred('success');
+        }
+
+        function quickResetWidget(widgetId) {
+            const car = getCar();
+            const w = car.widgets.find(x => x.id === widgetId);
+            if (!w) return;
+            w.lastKm = car.odometer;
+            saveDB(); renderWidgets(); closeSheet();
+            tg.HapticFeedback.notificationOccurred('success');
+            showToast(`${w.title}: обновлено на ${fmt(car.odometer)} км`);
+        }
+
+        function deleteWidget(widgetId) {
+            const car = getCar();
+            car.widgets = car.widgets.filter(x => x.id !== widgetId);
+            saveDB(); renderWidgets(); closeSheet();
+            showToast('Виджет удалён');
+        }
+
+        /* ПРОБЕГ И ГОСНОМЕР */
+        function openOdometerSheet() {
+            const car = getCar();
+            openSheet('Текущий пробег', `
+                <div class="input-row">
+                    <label>ПРОБЕГ НА ОДОМЕТРЕ (КМ)</label>
+                    <input type="number" id="sh-odo" value="${car.odometer}" placeholder="300000">
+                </div>
+                <button class="page-save-btn" onclick="saveOdometerFromSheet()">ОБНОВИТЬ ПРОБЕГ</button>
+            `);
+            setTimeout(() => document.getElementById('sh-odo').focus(), 200);
+        }
+
+        function saveOdometerFromSheet() {
+            const val = parseInt(document.getElementById('sh-odo').value);
+            if (isNaN(val) || val < 0) return;
+            const car = getCar();
+            car.odometer = val;
+            saveDB();
+            document.getElementById('header-odometer').innerText = fmt(val);
+            if (!editingId) document.getElementById('inp-mileage').value = val;
+            renderWidgets(); closeSheet();
+            tg.HapticFeedback.notificationOccurred('success');
+        }
+
+        function openPlateSheet() {
+            const car = getCar();
+            openSheet('Госномер авто', `
+                <div class="grid-2">
+                    <div class="input-row">
+                        <label>НОМЕР</label>
+                        <input type="text" id="sh-pnum" value="${escapeHtml(car.plateNum)}" placeholder="А 463 РН">
+                    </div>
+                    <div class="input-row">
+                        <label>РЕГИОН</label>
+                        <input type="number" id="sh-preg" value="${escapeHtml(car.plateReg)}" placeholder="82">
+                    </div>
+                </div>
+                <button class="page-save-btn" onclick="savePlateFromSheet()">СОХРАНИТЬ НОМЕР</button>
+            `);
+        }
+
+        function savePlateFromSheet() {
+            const car = getCar();
+            car.plateNum = (document.getElementById('sh-pnum').value || 'А 000 АА').trim().toUpperCase();
+            car.plateReg = (document.getElementById('sh-preg').value || '82').trim();
+            saveDB();
+            document.getElementById('plate-text').innerText = car.plateNum;
+            document.getElementById('region-text').innerText = car.plateReg;
+            closeSheet();
+            tg.HapticFeedback.notificationOccurred('success');
+        }
+
+        /* ПАСПОРТ И АРТИКУЛЫ */
+        function openPassportSheet() {
+            const car = getCar();
+            const p = car.passport || {};
+            const partsHtml = (car.parts || []).map(pt => `
+                <div class="mini-card">
+                    <div>
+                        <div style="font-weight:700; font-size:14px; color:#fff;">${escapeHtml(pt.name)}</div>
+                        <div style="font-size:13px; color:var(--link-color); font-weight:700; margin-top:2px;">${escapeHtml(pt.code)}</div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button class="copy-btn" onclick="copyText('${escapeJs(pt.code)}')">Копир.</button>
+                        <button class="del-small-btn" onclick="deletePart('${pt.id}')">✕</button>
+                    </div>
+                </div>
+            `).join('') || '<div style="font-size:13px; color:var(--hint-color); margin-bottom:12px;">Список пуст — добавьте проверенные фильтры, свечи или колодки.</div>';
+
+            openSheet(`🪪 Паспорт: ${car.name}`, `
+                <div class="input-row">
+                    <label>VIN-КОД <span style="color:var(--link-color); cursor:pointer; float:right;" onclick="copyText(document.getElementById('ps-vin').value)">КОПИРОВАТЬ</span></label>
+                    <input type="text" id="ps-vin" value="${escapeHtml(p.vin || '')}" placeholder="KNAFE222365..." style="text-transform:uppercase;">
+                </div>
+                <div class="grid-2">
+                    <div class="input-row">
+                        <label>ДВИГАТЕЛЬ / КПП</label>
+                        <input type="text" id="ps-eng" value="${escapeHtml(p.engine || '')}" placeholder="G4GC 2.0 / МКПП">
+                    </div>
+                    <div class="input-row">
+                        <label>МАСЛО И ОБЪЁМ</label>
+                        <input type="text" id="ps-oil" value="${escapeHtml(p.oilSpec || '')}" placeholder="5W-40 • 4.0 л">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="input-row">
+                        <label>ШИНЫ / ДИСКИ</label>
+                        <input type="text" id="ps-tires" value="${escapeHtml(p.tires || '')}" placeholder="195/65 R15">
+                    </div>
+                    <div class="input-row">
+                        <label>ДВОРНИКИ / ЛАМПЫ</label>
+                        <input type="text" id="ps-wipers" value="${escapeHtml(p.wipers || '')}" placeholder="600/400 • H4">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <label>ЖИДКОСТИ (АНТИФРИЗ, КПП, ТОРМ.)</label>
+                    <input type="text" id="ps-fluids" value="${escapeHtml(p.fluids || '')}" placeholder="G12+ 6л • 75W-85 2л">
+                </div>
+                <button class="page-save-btn" onclick="savePassport(false)">СОХРАНИТЬ ПАСПОРТ</button>
+
+                <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin: 18px 0;">
+                <div class="section-heading">📦 Избранные артикулы</div>
+                ${partsHtml}
+                <div class="grid-2" style="margin-top:10px;">
+                    <div class="input-row" style="margin-bottom:0;">
+                        <label>ЗАПЧАСТЬ</label>
+                        <input type="text" id="new-part-name" placeholder="Фильтр масляный">
+                    </div>
+                    <div class="input-row" style="margin-bottom:0;">
+                        <label>АРТИКУЛ</label>
+                        <input type="text" id="new-part-code" placeholder="26300-35505">
+                    </div>
+                </div>
+                <button class="page-save-btn btn-secondary" onclick="addPart()">+ ДОБАВИТЬ АРТИКУЛ</button>
+            `);
+        }
+
+        function savePassport(silent = false) {
+            const vinEl = document.getElementById('ps-vin');
+            if (!vinEl) return;
+            const car = getCar();
+            car.passport = {
+                vin: vinEl.value.trim().toUpperCase(),
+                engine: document.getElementById('ps-eng').value.trim(),
+                oilSpec: document.getElementById('ps-oil').value.trim(),
+                tires: document.getElementById('ps-tires').value.trim(),
+                wipers: document.getElementById('ps-wipers').value.trim(),
+                fluids: document.getElementById('ps-fluids').value.trim()
+            };
+            saveDB();
+            if (!silent) {
+                showToast('Паспорт сохранён');
+                tg.HapticFeedback.notificationOccurred('success');
+            }
+        }
+
+        function addPart() {
+            savePassport(true);
+            const name = document.getElementById('new-part-name').value.trim();
+            const code = document.getElementById('new-part-code').value.trim();
+            if (!name || !code) { showToast('Заполните оба поля'); return; }
+            const car = getCar();
+            car.parts.push({ id: 'pt_' + Date.now(), name, code });
+            saveDB(); openPassportSheet();
+            tg.HapticFeedback.notificationOccurred('success');
+        }
+
+        function deletePart(id) {
+            savePassport(true);
+            const car = getCar();
+            car.parts = car.parts.filter(p => p.id !== id);
+            saveDB(); openPassportSheet();
+        }
+
+        /* МУЛЬТИ-ГАРАЖ */
+        function openGarageSheet() {
+            const listHtml = db.cars.map(c => `
+                <div class="mini-card ${c.id === db.activeCarId ? 'active-car' : ''}" onclick="selectCar('${c.id}')">
+                    <div>
+                        <div style="font-weight:800; font-size:16px; color:#fff;">${escapeHtml(c.name)} ${c.id === db.activeCarId ? '✓' : ''}</div>
+                        <div style="font-size:12px; color:var(--hint-color); margin-top:2px;">${escapeHtml(c.plateNum)} ${escapeHtml(c.plateReg)} • ${fmt(c.odometer)} км</div>
+                    </div>
+                    ${db.cars.length > 1 ? `<button class="del-small-btn" onclick="event.stopPropagation(); deleteCar('${c.id}')">🗑</button>` : ''}
+                </div>
+            `).join('');
+
+            openSheet('🚗 Мой гараж', `
+                ${listHtml}
+                <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin: 16px 0;">
+                <div class="section-heading">Добавить автомобиль</div>
+                <div class="input-row">
+                    <label>МОДЕЛЬ АВТО</label>
+                    <input type="text" id="new-car-name" placeholder="Например: Ford Transit">
+                </div>
+                <div class="grid-2">
+                    <div class="input-row">
+                        <label>ПРОБЕГ (КМ)</label>
+                        <input type="number" id="new-car-odo" placeholder="150000">
+                    </div>
+                    <div class="input-row">
+                        <label>ФАЙЛ ФОТО (GITHUB)</label>
+                        <input type="text" id="new-car-photo" placeholder="car2.JPG">
+                    </div>
+                </div>
+                <button class="page-save-btn" onclick="addNewCar()">+ ДОБАВИТЬ В ГАРАЖ</button>
+            `);
+        }
+
+        function selectCar(id) {
+            db.activeCarId = id;
+            editingId = null; activeFilterCat = 'Все';
+            saveDB(); closeSheet(); refreshAllUI(true);
+            tg.HapticFeedback.notificationOccurred('success');
+        }
+
+        function addNewCar() {
+            const name = document.getElementById('new-car-name').value.trim();
+            if (!name) { showToast('Укажите модель авто'); return; }
+            const odo = parseInt(document.getElementById('new-car-odo').value) || 0;
+            const photo = document.getElementById('new-car-photo').value.trim();
+            const newCar = createDefaultCar('car_' + Date.now(), name, photo, 'policy.pdf');
+            newCar.odometer = odo;
+            db.cars.push(newCar);
+            db.activeCarId = newCar.id;
+            saveDB(); closeSheet(); refreshAllUI(true);
+            showToast('Авто добавлено!');
+        }
+
+        function deleteCar(id) {
+            if (db.cars.length <= 1) return;
+            tg.showConfirm('Удалить этот автомобиль и всю его историю?', ok => {
+                if (!ok) return;
+                db.cars = db.cars.filter(c => c.id !== id);
+                if (db.activeCarId === id) db.activeCarId = db.cars[0].id;
+                saveDB(); openGarageSheet(); refreshAllUI(false);
+            });
+        }
+
+        /* ТОПЛИВО */
+        function calcFuelStats(car) {
+            const list = (car.fuelLogs || []).slice().sort((a, b) => a.mileage - b.mileage);
+            let totalCost = 0, totalLiters = 0;
+            list.forEach(f => { totalCost += f.cost; totalLiters += f.liters; });
+
+            let avgCons = null, costPerKm = null;
+            if (list.length >= 2) {
+                const dist = list[list.length - 1].mileage - list[0].mileage;
+                if (dist > 0) {
+                    const litersUsed = list.slice(1).reduce((s, x) => s + x.liters, 0);
+                    const costUsed = list.slice(1).reduce((s, x) => s + x.cost, 0);
+                    avgCons = (litersUsed / dist) * 100;
+                    costPerKm = costUsed / dist;
                 }
             }
+            return { avgCons, costPerKm, totalCost, totalLiters, count: list.length };
+        }
+
+        function updateFuelBanner() {
+            const car = getCar();
+            const st = calcFuelStats(car);
+            const sub = document.getElementById('garage-fuel-sub');
+            const val = document.getElementById('garage-fuel-avg');
+
+            if (st.avgCons !== null) {
+                val.innerText = st.avgCons.toFixed(1) + ' л/100';
+                val.style.color = 'var(--teal-color)';
+                sub.innerText = `${st.costPerKm.toFixed(1)} ₽/км • Заправок: ${st.count}`;
+            } else if (st.count === 1) {
+                val.innerText = '1 заправка';
+                val.style.color = '#fff';
+                sub.innerText = 'Добавьте еще одну для расчёта';
+            } else {
+                val.innerText = '--';
+                val.style.color = 'var(--hint-color)';
+                sub.innerText = 'Нажмите, чтобы вести учёт';
+            }
+        }
+
+        function openFuelSheet() {
+            const car = getCar();
+            const st = calcFuelStats(car);
+            const listHtml = (car.fuelLogs || []).slice().sort((a, b) => b.mileage - a.mileage).slice(0, 15).map(f => `
+                <div class="mini-card">
+                    <div>
+                        <div style="font-weight:700; font-size:14px; color:#fff;">${f.liters} л • ${fmt(f.cost)} ₽</div>
+                        <div style="font-size:12px; color:var(--hint-color);">${f.date} • ${fmt(f.mileage)} км</div>
+                    </div>
+                    <button class="del-small-btn" onclick="deleteFuel('${f.id}')">✕</button>
+                </div>
+            `).join('') || '<div style="font-size:13px; color:var(--hint-color); text-align:center; padding:10px;">Заправок пока нет</div>';
+
+            openSheet('⛽ Расход топлива', `
+                <div class="fuel-stats-grid">
+                    <div class="fuel-stat-box">
+                        <div class="fuel-stat-num" style="color:var(--teal-color);">${st.avgCons !== null ? st.avgCons.toFixed(1) : '--'}</div>
+                        <div class="fuel-stat-lbl">л / 100 км</div>
+                    </div>
+                    <div class="fuel-stat-box">
+                        <div class="fuel-stat-num">${st.costPerKm !== null ? st.costPerKm.toFixed(1) + ' ₽' : '--'}</div>
+                        <div class="fuel-stat-lbl">Цена 1 км</div>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="input-row">
+                        <label>ПРОБЕГ (КМ)</label>
+                        <input type="number" id="fl-odo" value="${car.odometer || ''}" placeholder="300500">
+                    </div>
+                    <div class="input-row">
+                        <label>ЛИТРЫ</label>
+                        <input type="text" inputmode="decimal" id="fl-liters" placeholder="40.5">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <label>СУММА ЗАПРАВКИ (₽)</label>
+                    <input type="number" id="fl-cost" placeholder="2500">
+                </div>
+                <button class="page-save-btn" onclick="addFuelLog()">+ ЗАПИСАТЬ ЗАПРАВКУ</button>
+                <div class="section-heading" style="margin-top:16px;">Последние заправки</div>
+                ${listHtml}
+            `);
+        }
+
+        function addFuelLog() {
+            const mileage = parseInt(document.getElementById('fl-odo').value);
+            const liters = parseFloat(String(document.getElementById('fl-liters').value).replace(',', '.'));
+            const cost = parseInt(document.getElementById('fl-cost').value) || 0;
+            if (!mileage || isNaN(liters) || liters <= 0) { showToast('Укажите пробег и литры'); return; }
+
+            const car = getCar();
+            car.fuelLogs.push({ id: 'fl_' + Date.now(), date: new Date().toLocaleDateString('ru-RU'), mileage, liters, cost });
+
+            if (mileage > car.odometer) {
+                car.odometer = mileage;
+                document.getElementById('header-odometer').innerText = fmt(mileage);
+                if (!editingId) document.getElementById('inp-mileage').value = mileage;
+                renderWidgets();
+            }
+            saveDB(); updateFuelBanner(); openFuelSheet();
+            tg.HapticFeedback.notificationOccurred('success');
+        }
+
+        function deleteFuel(id) {
+            const car = getCar();
+            car.fuelLogs = car.fuelLogs.filter(f => f.id !== id);
+            saveDB(); updateFuelBanner(); openFuelSheet();
+        }
+
+        /* ЗАПИСИ ИСТОРИИ */
+        function saveRecord() {
+            const car = getCar();
+            const mileage = parseInt(document.getElementById('inp-mileage').value);
+            const title = document.getElementById('inp-title').value.trim();
+            const costStr = document.getElementById('inp-cost').value;
+            if (isNaN(mileage) || mileage < 0 || !title) {
+                tg.showPopup({ title: 'Внимание', message: 'Укажите корректный пробег и название работы' });
+                return;
+            }
+
+            const existing = editingId ? car.logs.find(l => String(l.id) === String(editingId)) : null;
+            const recordData = {
+                id: editingId || Date.now(),
+                date: existing ? existing.date : new Date().toLocaleDateString('ru-RU'),
+                mileage: mileage,
+                category: document.getElementById('inp-category').value,
+                title: title,
+                cost: costStr ? parseInt(String(costStr).replace(/\D/g, '')) || 0 : 0,
+                notes: document.getElementById('inp-notes').value.trim()
+            };
+
+            if (editingId) {
+                car.logs = car.logs.map(l => String(l.id) === String(editingId) ? recordData : l);
+            } else {
+                car.logs.unshift(recordData);
+            }
+
+            if (recordData.mileage > car.odometer) {
+                car.odometer = recordData.mileage;
+                document.getElementById('header-odometer').innerText = fmt(car.odometer);
+            }
+
+            saveDB(); clearForm(); exitEditMode();
+            renderWidgets(); renderLogs();
+            tg.HapticFeedback.notificationOccurred('success');
+            showToast(existing ? 'Изменения сохранены' : 'Запись добавлена!');
+        }
+
+        function startEdit(id) {
+            const car = getCar();
+            const log = car.logs.find(l => String(l.id) === String(id));
+            if (!log) return;
+            editingId = log.id;
+            document.getElementById('inp-mileage').value = log.mileage;
+            document.getElementById('inp-category').value = log.category;
+            document.getElementById('inp-title').value = log.title;
+            document.getElementById('inp-cost').value = log.cost;
+            document.getElementById('inp-notes').value = log.notes || '';
+            document.getElementById('form-heading').innerText = 'Редактирование записи';
+            document.getElementById('visible-save-btn').innerText = 'СОХРАНИТЬ ИЗМЕНЕНИЯ';
+            document.getElementById('visible-save-btn').classList.add('edit-mode');
+            document.getElementById('cancel-edit-btn').style.display = 'flex';
+            switchTab('garage');
+            document.getElementById('anim-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function cancelEdit() { clearForm(); exitEditMode(); }
+
+        function exitEditMode() {
+            editingId = null;
+            document.getElementById('form-heading').innerText = 'Новая запись';
+            document.getElementById('visible-save-btn').innerText = 'СОХРАНИТЬ ЗАПИСЬ';
+            document.getElementById('visible-save-btn').classList.remove('edit-mode');
+            document.getElementById('cancel-edit-btn').style.display = 'none';
+            document.getElementById('inp-mileage').value = getCar().odometer || '';
+        }
+
+        function clearForm() {
+            document.getElementById('inp-title').value = '';
+            document.getElementById('inp-cost').value = '';
+            document.getElementById('inp-notes').value = '';
+        }
+
+        function renderFilterChips() {
+            const cats = ['Все', ...Object.keys(CAT_META)];
+            const box = document.getElementById('filter-chips');
+            box.innerHTML = cats.map(c => {
+                const icon = c === 'Все' ? '' : CAT_META[c].icon + ' ';
+                return `<div class="chip ${activeFilterCat === c ? 'active' : ''}" onclick="setFilterCat('${c}')">${icon}${c}</div>`;
+            }).join('');
+        }
+
+        function setFilterCat(cat) {
+            activeFilterCat = cat;
+            tg.HapticFeedback.selectionChanged();
+            renderFilterChips();
+            renderLogs();
+        }
+
+        function renderLogs() {
+            const car = getCar();
+            const container = document.getElementById('logs-container');
+            const query = (document.getElementById('search-logs').value || '').trim().toLowerCase();
+
+            let totalAll = 0;
+            const catTotals = {};
+            car.logs.forEach(l => {
+                const cost = parseInt(l.cost) || 0;
+                totalAll += cost;
+                catTotals[l.category] = (catTotals[l.category] || 0) + cost;
+            });
+
+            const barWrap = document.getElementById('expense-bar-wrap');
+            if (totalAll > 0) {
+                barWrap.style.display = 'block';
+                const sortedCats = Object.entries(catTotals).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+                document.getElementById('expense-bar').innerHTML = sortedCats.map(([cat, sum]) => {
+                    const pct = (sum / totalAll) * 100;
+                    const color = (CAT_META[cat] || CAT_META['Другое']).color;
+                    return `<div class="expense-seg" style="width:${pct}%; background:${color};"></div>`;
+                }).join('');
+                document.getElementById('expense-legend').innerHTML = sortedCats.slice(0, 5).map(([cat, sum]) => {
+                    const pct = Math.round((sum / totalAll) * 100);
+                    const color = (CAT_META[cat] || CAT_META['Другое']).color;
+                    return `<span class="legend-item"><span class="legend-dot" style="background:${color}"></span>${cat} ${pct}%</span>`;
+                }).join('');
+            } else {
+                barWrap.style.display = 'none';
+            }
+
+            const filtered = car.logs.filter(l => {
+                if (activeFilterCat !== 'Все' && l.category !== activeFilterCat) return false;
+                if (query) {
+                    const hay = `${l.title} ${l.notes || ''} ${l.category} ${l.mileage} ${l.date}`.toLowerCase();
+                    return hay.includes(query);
+                }
+                return true;
+            });
+
+            const shownSum = filtered.reduce((s, l) => s + (parseInt(l.cost) || 0), 0);
+            document.getElementById('total-spent').innerText = (activeFilterCat === 'Все' && !query)
+                ? `Всего потрачено: ${fmt(totalAll)} ₽`
+                : `Найдено: ${filtered.length} зап. на ${fmt(shownSum)} ₽`;
+
+            container.innerHTML = '';
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="text-align:center;color:var(--hint-color);margin-top:40px;font-weight:600;">Записей не найдено</p>';
+                return;
+            }
+
+            filtered.forEach(log => {
+                const meta = CAT_META[log.category] || CAT_META['Другое'];
+                const safeId = escapeJs(String(log.id));
+                const wrapper = document.createElement('div');
+                wrapper.className = 'log-item-wrapper';
+                wrapper.id = `log-${log.id}`;
+                wrapper.innerHTML = `
+                    <div class="swipe-delete-container" onclick="deleteLogConfirm('${safeId}')"><span class="swipe-delete-icon">🗑</span></div>
+                    <div class="log-item" onclick="handleLogClick(event, '${safeId}')">
+                        <div class="log-top">
+                            <span class="log-date">${escapeHtml(log.date)}</span>
+                            <span class="log-mileage">${fmt(log.mileage)} км</span>
+                        </div>
+                        <div class="log-part">${escapeHtml(log.title)}</div>
+                        <div class="log-bottom">
+                            <span class="cat-tag" style="color:${meta.color}; background:${meta.bg};">${meta.icon} ${escapeHtml(log.category)}</span>
+                            <span class="log-cost">${fmt(log.cost)} ₽</span>
+                        </div>
+                        ${log.notes ? `<div class="log-notes">${escapeHtml(log.notes)}</div>` : ''}
+                    </div>
+                `;
+                enableSwipe(wrapper.querySelector('.log-item'));
+                container.appendChild(wrapper);
+            });
+        }
+
+        function handleLogClick(event, id) {
+            if (event.currentTarget.classList.contains('swiped')) {
+                event.currentTarget.classList.remove('swiped'); return;
+            }
+            startEdit(id);
+        }
+
+        function enableSwipe(element) {
+            let startX = 0, startY = 0, isSwiping = false;
+            element.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; startY = e.changedTouches[0].screenY; isSwiping = false; }, { passive: true });
+            element.addEventListener('touchmove', e => {
+                const diffX = startX - e.changedTouches[0].screenX;
+                const diffY = startY - e.changedTouches[0].screenY;
+                if (Math.abs(diffX) > Math.abs(diffY)) { isSwiping = true; if (Math.abs(diffX) > 6) e.preventDefault(); }
+            }, { passive: false });
+            element.addEventListener('touchend', e => {
+                if (!isSwiping) return;
+                if (e.changedTouches[0].screenX + 65 < startX) {
+                    document.querySelectorAll('.log-item.swiped').forEach(i => i.classList.remove('swiped'));
+                    element.classList.add('swiped');
+                    tg.HapticFeedback.impactOccurred('light');
+                } else if (e.changedTouches[0].screenX > startX - 65) {
+                    element.classList.remove('swiped');
+                }
+            }, { passive: true });
+        }
+
+        function deleteLogConfirm(id) {
+            const wrapper = document.getElementById(`log-${id}`);
+            tg.showConfirm('Удалить эту запись навсегда?', ok => {
+                if (ok) {
+                    if (wrapper) wrapper.classList.add('removing');
+                    setTimeout(() => {
+                        const car = getCar();
+                        car.logs = car.logs.filter(l => String(l.id) !== String(id));
+                        saveDB(); renderLogs();
+                    }, 280);
+                } else if (wrapper) {
+                    wrapper.querySelector('.log-item').classList.remove('swiped');
+                }
+            });
+        }
+
+        /* СТРАХОВКА */
+        function loadInsuranceForm() {
+            const ins = getCar().insurance;
+            document.getElementById('ins-exp-date').value = ins.expDate || '';
+            document.getElementById('ins-company').value = ins.company || '';
+            document.getElementById('ins-number').value = ins.number || '';
+            const previewImg = document.getElementById('ins-preview');
+            if (ins.photo) { previewImg.src = ins.photo; previewImg.style.display = 'block'; }
+            else { previewImg.style.display = 'none'; }
             updateInsuranceWidget();
         }
 
         function saveInsurance() {
-            insConfig.expDate = document.getElementById('ins-exp-date').value;
-            insConfig.company = document.getElementById('ins-company').value;
-            insConfig.number = document.getElementById('ins-number').value;
-            safeStorageSet(INS_KEY, insConfig);
-            updateInsuranceWidget();
+            const car = getCar();
+            car.insurance.expDate = document.getElementById('ins-exp-date').value;
+            car.insurance.company = document.getElementById('ins-company').value;
+            car.insurance.number = document.getElementById('ins-number').value;
+            saveDB(); updateInsuranceWidget();
+        }
+
+        function openServerPolicy() {
+            const file = getCar().policyFile || 'policy.pdf';
+            const absUrl = new URL(file, window.location.href).href;
+            if (tg.openLink) {
+                tg.openLink(absUrl);
+            } else {
+                window.open(absUrl, '_blank');
+            }
         }
 
         function updateInsuranceWidget() {
+            const ins = getCar().insurance;
             const card = document.getElementById('ins-card-badge');
             const daysText = document.getElementById('ins-days-text');
             const subtext = document.getElementById('ins-date-subtext');
@@ -510,99 +1433,66 @@
             const garageSub = document.getElementById('garage-ins-sub');
             const garageDays = document.getElementById('garage-ins-days');
 
-            if (!insConfig.expDate) {
-                daysText.innerText = "Не настроена"; daysText.style.color = "#ffffff";
-                subtext.innerText = "Укажите дату окончания ниже"; 
-                card.classList.remove('danger-pulse-card'); card.style.background = "#1c1c1e";
-                
-                if(garageSub) garageSub.innerText = "Нажмите, чтобы настроить";
-                if(garageDays) { garageDays.innerText = "--"; garageDays.style.color = "var(--hint-color)"; }
-                if(garageBanner) { garageBanner.classList.remove('danger-pulse-card'); garageBanner.style.borderColor = "var(--card-border)"; }
+            if (!ins.expDate) {
+                daysText.innerText = 'Не настроена'; daysText.style.color = '#fff';
+                subtext.innerText = 'Укажите дату окончания ниже';
+                card.classList.remove('danger-pulse-card'); card.style.background = 'var(--card-solid)';
+                garageSub.innerText = 'Нажмите, чтобы настроить';
+                garageDays.innerText = '--'; garageDays.style.color = 'var(--hint-color)';
+                garageBanner.classList.remove('danger-pulse-card'); garageBanner.style.borderColor = 'var(--card-border)';
                 return;
             }
 
-            const exp = new Date(insConfig.expDate); exp.setHours(0,0,0,0);
-            const today = new Date(); today.setHours(0,0,0,0);
-            const diffDays = Math.ceil((exp - today) / 86400000);
+            const [y, m, d] = ins.expDate.split('-').map(Number);
+            const exp = new Date(y, m - 1, d);
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const diffDays = Math.round((exp - today) / 86400000);
             const formattedDate = exp.toLocaleDateString('ru-RU');
-            
-            subtext.innerText = `Действует до: ${formattedDate} ${insConfig.company ? '• ' + insConfig.company : ''}`;
-            if(garageSub) garageSub.innerText = `До ${formattedDate}`;
 
+            subtext.innerText = `Действует до: ${formattedDate}${ins.company ? ' • ' + ins.company : ''}`;
+            garageSub.innerText = `До ${formattedDate}`;
             card.classList.remove('danger-pulse-card');
-            if(garageBanner) garageBanner.classList.remove('danger-pulse-card');
+            garageBanner.classList.remove('danger-pulse-card');
 
             if (diffDays < 0) {
-                title.innerText = "ПОЛИС ИСТЕК"; daysText.innerText = "ПРОСРОЧЕНА";
-                daysText.style.color = "var(--kia-red)"; card.classList.add('danger-pulse-card');
-                if(garageDays) { garageDays.innerText = "ИСТЁК"; garageDays.style.color = "var(--kia-red)"; }
-                if(garageBanner) { garageBanner.classList.add('danger-pulse-card'); garageBanner.style.borderColor = "var(--kia-red)"; }
+                title.innerText = 'ПОЛИС ИСТЁК'; daysText.innerText = 'ПРОСРОЧЕНА';
+                daysText.style.color = 'var(--kia-red)'; card.classList.add('danger-pulse-card');
+                garageDays.innerText = 'ИСТЁК'; garageDays.style.color = 'var(--kia-red)';
+                garageBanner.classList.add('danger-pulse-card'); garageBanner.style.borderColor = 'var(--kia-red)';
             } else if (diffDays === 0) {
-                title.innerText = "ВНИМАНИЕ"; daysText.innerText = "Заканчивается сегодня!";
-                daysText.style.color = "var(--yellow-color)"; card.style.background = "#2c2c2e";
-                if(garageDays) { garageDays.innerText = "Сегодня!"; garageDays.style.color = "var(--yellow-color)"; }
-                if(garageBanner) { garageBanner.style.borderColor = "var(--yellow-color)"; }
+                title.innerText = 'ВНИМАНИЕ'; daysText.innerText = 'Сегодня!';
+                daysText.style.color = 'var(--yellow-color)'; card.style.background = '#2c2c2e';
+                garageDays.innerText = 'Сегодня!'; garageDays.style.color = 'var(--yellow-color)';
+                garageBanner.style.borderColor = 'var(--yellow-color)';
             } else {
-                title.innerText = "ПОЛИС АКТИВЕН"; daysText.innerText = `Осталось ${diffDays} дн.`;
-                if (diffDays <= 30) { 
-                    daysText.style.color = "var(--yellow-color)"; card.style.background = "#2c2c2e"; 
-                    if(garageDays) { garageDays.innerText = `${diffDays} дн.`; garageDays.style.color = "var(--yellow-color)"; }
-                    if(garageBanner) { garageBanner.style.borderColor = "var(--yellow-color)"; }
-                } else { 
-                    daysText.style.color = "var(--green-color)"; card.style.background = "rgba(50, 215, 75, 0.1)"; 
-                    if(garageDays) { garageDays.innerText = `${diffDays} дн.`; garageDays.style.color = "var(--green-color)"; }
-                    if(garageBanner) { garageBanner.style.borderColor = "var(--card-border)"; }
+                title.innerText = 'ПОЛИС АКТИВЕН'; daysText.innerText = `Осталось ${diffDays} дн.`;
+                if (diffDays <= 30) {
+                    daysText.style.color = 'var(--yellow-color)'; card.style.background = '#2c2c2e';
+                    garageDays.innerText = `${diffDays} дн.`; garageDays.style.color = 'var(--yellow-color)';
+                    garageBanner.style.borderColor = 'var(--yellow-color)';
+                } else {
+                    daysText.style.color = 'var(--green-color)'; card.style.background = 'rgba(50, 215, 75, 0.1)';
+                    garageDays.innerText = `${diffDays} дн.`; garageDays.style.color = 'var(--green-color)';
+                    garageBanner.style.borderColor = 'var(--card-border)';
                 }
             }
         }
 
-        function base64ToBlob(base64Data, contentType) {
-            const byteCharacters = atob(base64Data.split(',')[1]);
-            const byteNumbers = new Array(byteCharacters.length);
-            for (let i = 0; i < byteCharacters.length; i++) {
-                byteNumbers[i] = byteCharacters.charCodeAt(i);
-            }
-            return new Blob([new Uint8Array(byteNumbers)], { type: contentType });
-        }
-
-        function processInsuranceFile(event) {
-            const file = event.target.files[0]; 
-            if (!file) return;
-            
-            if (file.type === 'application/pdf') {
-                if (file.size > 2 * 1024 * 1024) {
-                    tg.showPopup({title: 'Файл велик', message: 'PDF более 2 МБ. Сохраните скриншот или облегчите файл.'});
-                    event.target.value = '';
-                    return;
-                }
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    insConfig.photo = e.target.result;
-                    if (safeStorageSet(INS_KEY, insConfig)) {
-                        loadInsuranceForm();
-                        tg.HapticFeedback.notificationOccurred('success');
-                    }
-                };
-                reader.readAsDataURL(file);
-                return;
-            }
-
+        function processInsurancePhoto(event) {
+            const file = event.target.files[0]; if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = e => {
                 const img = new Image();
-                img.onload = function() {
+                img.onload = () => {
                     const canvas = document.createElement('canvas');
-                    let { width, height } = img;
-                    const MAX_SIZE = 1024; 
-                    if (width > height) { if (width > MAX_SIZE) { height = Math.round(height * (MAX_SIZE / width)); width = MAX_SIZE; } } 
-                    else { if (height > MAX_SIZE) { width = Math.round(width * (MAX_SIZE / height)); height = MAX_SIZE; } }
-                    
-                    canvas.width = width; canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-                    
-                    insConfig.photo = canvas.toDataURL('image/jpeg', 0.65);
-                    if (safeStorageSet(INS_KEY, insConfig)) {
+                    let w = img.width, h = img.height, MAX = 1000;
+                    if (w > h && w > MAX) { h *= MAX / w; w = MAX; }
+                    else if (h >= w && h > MAX) { w *= MAX / h; h = MAX; }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    getCar().insurance.photo = canvas.toDataURL('image/jpeg', 0.7);
+                    if (saveDB()) {
                         loadInsuranceForm();
                         tg.HapticFeedback.notificationOccurred('success');
                     }
@@ -612,435 +1502,65 @@
             reader.readAsDataURL(file);
         }
 
-        function openPdf() {
-            if (!insConfig.photo || !insConfig.photo.startsWith('data:application/pdf')) return;
-            try {
-                const blob = base64ToBlob(insConfig.photo, 'application/pdf');
-                const file = new File([blob], 'Kia_Cerato_Policy.pdf', { type: 'application/pdf' });
-
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    navigator.share({ files: [file], title: 'Полис ОСАГО' }).catch(() => {});
-                    return;
-                }
-
-                const blobUrl = URL.createObjectURL(blob);
-                const win = window.open(blobUrl, '_blank');
-                if (!win) {
-                    const a = document.createElement('a');
-                    a.href = blobUrl;
-                    a.download = 'Kia_Cerato_Policy.pdf';
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                }
-                setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
-            } catch (err) {
-                tg.showPopup({title: 'Ошибка', message: 'Не удалось экспортировать PDF из хранилища.'});
-            }
-        }
-
-        // --- СОХРАНЕНИЕ И ОБНОВЛЕНИЕ ЗАПИСЕЙ ---
-        function saveRecord() {
-            const mileageInp = document.getElementById('inp-mileage');
-            const titleInp = document.getElementById('inp-title');
-            const costInp = document.getElementById('inp-cost');
-            const catInp = document.getElementById('inp-category');
-            const notesInp = document.getElementById('inp-notes');
-
-            const mileage = mileageInp.value.trim();
-            const title = titleInp.value.trim();
-            const costStr = costInp.value.trim();
-
-            if (!mileage || !title) {
-                tg.showPopup({title: 'Внимание', message: 'Укажите пробег и название работы'});
-                return;
-            }
-
-            const recordData = {
-                id: editingId || Date.now(),
-                date: editingId ? (getLogById(editingId)?.date || new Date().toLocaleDateString('ru-RU')) : new Date().toLocaleDateString('ru-RU'),
-                mileage: parseInt(mileage, 10),
-                category: catInp.value,
-                title: title,
-                cost: costStr ? parseInt(costStr.replace(/\D/g,''), 10) || 0 : 0,
-                notes: notesInp.value.trim()
-            };
-
-            if (editingId) {
-                logs = logs.map(l => l.id === editingId ? recordData : l);
-            } else {
-                logs.unshift(recordData);
-            }
-
-            if (recordData.mileage > currentOdometer) {
-                currentOdometer = recordData.mileage;
-                localStorage.setItem(ODO_KEY, currentOdometer);
-                document.getElementById('header-odometer').innerText = numFmt.format(currentOdometer);
-            }
-
-            safeStorageSet(STORAGE_KEY, logs);
-            clearForm();
-            exitEditMode();
-            tg.HapticFeedback.notificationOccurred('success');
-            updateOilWidget();
-            updateGrmWidget();
-        }
-
-        function updateOilWidget() {
-            const lastOilKm = parseInt(oilConfig.lastKm, 10);
-            const interval = parseInt(oilConfig.interval, 10);
-            const widget = document.getElementById('oil-widget');
-            const bar = document.getElementById('oil-progress');
-            
-            if (!lastOilKm) {
-                document.getElementById('oil-remaining-text').innerText = "Нажать";
-                document.getElementById('oil-next-text').innerText = "";
-                document.getElementById('oil-last-text').innerText = "Настроить";
-                bar.style.width = "0%";
-                widget.classList.remove('danger-pulse-card');
-                return;
-            }
-
-            const nextOilKm = lastOilKm + interval;
-            const remaining = nextOilKm - currentOdometer;
-            const percentLeft = Math.max(0, Math.min(100, (remaining / interval) * 100));
-
-            bar.style.backgroundColor = percentLeft > 35 ? "var(--green-color)" : (percentLeft > 15 ? "var(--yellow-color)" : "var(--kia-red)");
-            bar.style.width = percentLeft + "%";
-
-            const remElem = document.getElementById('oil-remaining-text');
-            if (remaining <= 0) {
-                remElem.innerText = "МЕНЯЙ";
-                remElem.style.color = "var(--kia-red)";
-                widget.classList.add('danger-pulse-card');
-            } else {
-                remElem.innerText = numFmt.format(remaining);
-                remElem.style.color = "#ffffff";
-                widget.classList.remove('danger-pulse-card');
-            }
-            document.getElementById('oil-next-text').innerText = `След: ${numFmt.format(nextOilKm)}`;
-            document.getElementById('oil-last-text').innerText = `Замена: ${numFmt.format(lastOilKm)}`;
-        }
-
-        function editOilSettings() {
-            const last = prompt("Пробег на последней замене масла:", oilConfig.lastKm || "");
-            if (last === null || last.trim() === "") return;
-            const parsedLast = parseInt(last.replace(/\D/g,''), 10);
-            if (isNaN(parsedLast)) return;
-
-            const interval = prompt("Интервал замены масла (км):", oilConfig.interval || "7000");
-            if (interval === null || interval.trim() === "") return;
-            const parsedInt = parseInt(interval.replace(/\D/g,''), 10);
-            if (isNaN(parsedInt)) return;
-
-            oilConfig = { lastKm: parsedLast, interval: parsedInt };
-            safeStorageSet(OIL_KEY, oilConfig);
-            updateOilWidget();
-        }
-
-        function updateGrmWidget() {
-            const lastGrmKm = parseInt(grmConfig.lastKm, 10);
-            const interval = parseInt(grmConfig.interval, 10);
-            const widget = document.getElementById('grm-widget');
-            const bar = document.getElementById('grm-progress');
-
-            if (!lastGrmKm) {
-                document.getElementById('grm-remaining-text').innerText = "Нажать";
-                document.getElementById('grm-next-text').innerText = "";
-                document.getElementById('grm-last-text').innerText = "Настроить";
-                bar.style.width = "0%";
-                widget.classList.remove('danger-pulse-card');
-                return;
-            }
-
-            const nextGrmKm = lastGrmKm + interval;
-            const remaining = nextGrmKm - currentOdometer;
-            const percentLeft = Math.max(0, Math.min(100, (remaining / interval) * 100));
-
-            bar.style.backgroundColor = percentLeft > 30 ? "var(--green-color)" : (percentLeft > 10 ? "var(--yellow-color)" : "var(--kia-red)");
-            bar.style.width = percentLeft + "%";
-
-            const remElem = document.getElementById('grm-remaining-text');
-            if (remaining <= 0) {
-                remElem.innerText = "МЕНЯЙ";
-                remElem.style.color = "var(--kia-red)";
-                widget.classList.add('danger-pulse-card');
-            } else {
-                remElem.innerText = numFmt.format(remaining);
-                remElem.style.color = "#ffffff";
-                widget.classList.remove('danger-pulse-card');
-            }
-            document.getElementById('grm-next-text').innerText = `След: ${numFmt.format(nextGrmKm)}`;
-            document.getElementById('grm-last-text').innerText = `Замена: ${numFmt.format(lastGrmKm)}`;
-        }
-
-        function editGrmSettings() {
-            const last = prompt("Пробег на замене ГРМ:", grmConfig.lastKm || "");
-            if (last === null || last.trim() === "") return;
-            const parsedLast = parseInt(last.replace(/\D/g,''), 10);
-            if (isNaN(parsedLast)) return;
-
-            const interval = prompt("Интервал замены ГРМ (км):", grmConfig.interval || "50000");
-            if (interval === null || interval.trim() === "") return;
-            const parsedInt = parseInt(interval.replace(/\D/g,''), 10);
-            if (isNaN(parsedInt)) return;
-
-            grmConfig = { lastKm: parsedLast, interval: parsedInt };
-            safeStorageSet(GRM_KEY, grmConfig);
-            updateGrmWidget();
-        }
-
-        function editOdometer() {
-            const newVal = prompt("Текущий реальный пробег авто (на одометре):", currentOdometer);
-            if (!newVal) return;
-            const parsed = parseInt(newVal.replace(/\D/g,''), 10);
-            if (!isNaN(parsed)) {
-                currentOdometer = parsed;
-                localStorage.setItem(ODO_KEY, currentOdometer);
-                document.getElementById('header-odometer').innerText = numFmt.format(currentOdometer);
-                document.getElementById('inp-mileage').value = currentOdometer;
-                updateOilWidget(); updateGrmWidget(); updateInsuranceWidget();
-            }
-        }
-
-        function updateButtonsState() {
-            const btn = document.getElementById('visible-save-btn');
-            if (editingId) {
-                btn.innerText = "СОХРАНИТЬ ИЗМЕНЕНИЯ"; btn.classList.add('edit-mode');
-            } else {
-                btn.innerText = "СОХРАНИТЬ ЗАПИСЬ"; btn.classList.remove('edit-mode');
-            }
-        }
-
-        window.startEdit = function(id) {
-            const log = getLogById(id);
-            if (!log) return;
-            editingId = id;
-            document.getElementById('inp-mileage').value = log.mileage;
-            document.getElementById('inp-category').value = log.category;
-            document.getElementById('inp-title').value = log.title;
-            document.getElementById('inp-cost').value = log.cost;
-            document.getElementById('inp-notes').value = log.notes;
-            switchTab('garage');
-        };
-
-        function exitEditMode() {
-            editingId = null;
-            updateButtonsState();
-            const mileageInp = document.getElementById('inp-mileage');
-            if (!mileageInp.value) mileageInp.value = currentOdometer;
-        }
-
-        function clearForm() {
-            document.getElementById('inp-title').value = '';
-            document.getElementById('inp-cost').value = '';
-            document.getElementById('inp-notes').value = '';
-        }
-
-        function getLogById(id) {
-            return logs.find(l => l.id === id);
-        }
-
-        // --- РЕНДЕРИНГ И СВАЙПЫ ---
-        function renderLogs() {
-            const container = document.getElementById('logs-container');
-            container.innerHTML = '';
-            let total = 0;
-
-            if (logs.length === 0) {
-                container.innerHTML = '<p style="text-align:center;color:gray;margin-top:50px;">История пока пуста</p>';
-                document.getElementById('total-spent').innerText = 'Всего потрачено: 0 ₽';
-                return;
-            }
-
-            const fragment = document.createDocumentFragment();
-
-            logs.forEach(log => {
-                total += (log.cost || 0);
-                const wrapper = document.createElement('div');
-                wrapper.className = 'log-item-wrapper';
-                wrapper.id = `log-${log.id}`;
-
-                const delBtn = document.createElement('div');
-                delBtn.className = 'swipe-delete-container';
-                delBtn.innerHTML = '<span class="swipe-delete-icon">🗑</span>';
-                delBtn.onclick = (e) => { e.stopPropagation(); deleteLogConfirm(log.id); };
-
-                const item = document.createElement('div');
-                item.className = 'log-item';
-                item.innerHTML = `
-                    <div class="log-top">
-                        <span class="log-date">${log.date}</span>
-                        <span style="font-weight:800; font-size:15px; color:#fff;">${numFmt.format(log.mileage)} км</span>
-                    </div>
-                    <div class="log-part">${escapeHtml(log.title)}</div>
-                    <div class="log-details">${escapeHtml(log.category)} ${log.notes ? '• ' + escapeHtml(log.notes) : ''}</div>
-                    <span class="log-cost">${numFmt.format(log.cost)} ₽</span>
-                `;
-
-                item.onclick = (e) => {
-                    if (item.classList.contains('swiped')) {
-                        item.classList.remove('swiped');
-                        return;
-                    }
-                    startEdit(log.id);
-                };
-
-                enableSwipe(item);
-                wrapper.appendChild(delBtn);
-                wrapper.appendChild(item);
-                fragment.appendChild(wrapper);
-            });
-
-            container.appendChild(fragment);
-            document.getElementById('total-spent').innerText = `Всего потрачено: ${numFmt.format(total)} ₽`;
-        }
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text || '';
-            return div.innerHTML;
-        }
-
-        function enableSwipe(element) {
-            let startX = 0, startY = 0, isSwiping = false;
-            element.addEventListener('touchstart', e => {
-                startX = e.changedTouches[0].screenX;
-                startY = e.changedTouches[0].screenY;
-                isSwiping = false;
-            }, { passive: true });
-
-            element.addEventListener('touchmove', e => {
-                const diffX = startX - e.changedTouches[0].screenX;
-                const diffY = startY - e.changedTouches[0].screenY;
-                if (Math.abs(diffX) > Math.abs(diffY)) {
-                    isSwiping = true;
-                    if (Math.abs(diffX) > 10 && e.cancelable) e.preventDefault();
-                }
-            }, { passive: false });
-
-            element.addEventListener('touchend', e => {
-                if (!isSwiping) return;
-                const diff = startX - e.changedTouches[0].screenX;
-                if (diff > 50) {
-                    document.querySelectorAll('.log-item.swiped').forEach(i => i.classList.remove('swiped'));
-                    element.classList.add('swiped');
-                } else if (diff < -50) {
-                    element.classList.remove('swiped');
-                }
-            }, { passive: true });
-        }
-
-        function deleteLogConfirm(id) {
-            const wrapper = document.getElementById(`log-${id}`);
-            tg.showConfirm("Удалить эту запись навсегда?", function(ok) {
-                if (ok) {
-                    wrapper?.classList.add('removing');
-                    setTimeout(() => {
-                        logs = logs.filter(l => l.id !== id);
-                        safeStorageSet(STORAGE_KEY, logs);
-                        renderLogs();
-                        updateOilWidget();
-                        updateGrmWidget();
-                    }, 280);
-                } else {
-                    wrapper?.querySelector('.log-item')?.classList.remove('swiped');
-                }
-            });
-        }
-
-        function loadPlate() {
-            const savedPlate = localStorage.getItem(PLATE_KEY);
-            if (savedPlate) {
-                const parts = savedPlate.split('|');
-                if (parts.length === 2) {
-                    document.getElementById('plate-text').innerText = parts[0];
-                    document.getElementById('region-text').innerText = parts[1];
-                }
-            }
-        }
-
-        function editPlate() {
-            const current = `${document.getElementById('plate-text').innerText} ${document.getElementById('region-text').innerText}`;
-            const input = prompt("Введите госномер и регион (например: А463РН 82):", current);
-            if (!input) return;
-            const clean = input.trim().toUpperCase();
-            const match = clean.match(/^(.+?)\s*(\d{2,3})$/);
-            if (match) {
-                const newNum = match[1].replace(/\s/g, '');
-                const newReg = match[2];
-                document.getElementById('plate-text').innerText = newNum;
-                document.getElementById('region-text').innerText = newReg;
-                localStorage.setItem(PLATE_KEY, `${newNum}|${newReg}`);
-            }
-        }
-
+        /* БЭКАП И ВОССТАНОВЛЕНИЕ */
         function exportToFile() {
-            const fullBackup = {
-                logs, oilConfig, grmConfig, insConfig, currentOdometer,
-                plate: localStorage.getItem(PLATE_KEY) || ""
-            };
-            const dataStr = JSON.stringify(fullBackup, null, 2);
+            const dataStr = JSON.stringify(db, null, 2);
             const date = new Date().toLocaleDateString('ru-RU').replace(/\./g, '-');
-            const fileName = `Kia_Cerato_Backup_${date}.json`;
-            const file = new File([dataStr], fileName, { type: "application/json" });
-
+            const fileName = `Garage_Backup_${date}.txt`;
+            const file = new File([dataStr], fileName, { type: 'text/plain' });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                navigator.share({ files: [file], title: 'Резервная копия' }).catch(() => {});
+                navigator.share({ files: [file], title: 'Резервная копия гаража' }).catch(() => {});
             } else {
-                const blob = new Blob([dataStr], { type: "application/json" });
+                const blob = new Blob([dataStr], { type: 'text/plain' });
                 const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url; a.download = fileName;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
+                const a = document.createElement('a'); a.href = url; a.download = fileName;
+                document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
             }
         }
 
-        function triggerFileInput() {
-            document.getElementById('file-import-input').click();
-        }
+        function triggerFileInput() { document.getElementById('file-import-input').click(); }
 
         function handleFileImport(event) {
-            const file = event.target.files[0];
-            if (!file) return;
+            const file = event.target.files[0]; if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = e => {
                 try {
                     const parsed = JSON.parse(e.target.result);
-                    tg.showConfirm("Заменить текущие данные данными из файла?", function(ok) {
+                    tg.showConfirm('Заменить текущие данные данными из файла?', ok => {
                         if (!ok) return;
-                        if (Array.isArray(parsed)) {
-                            logs = parsed;
-                            safeStorageSet(STORAGE_KEY, logs);
+                        if (parsed.cars && Array.isArray(parsed.cars) && parsed.cars.length > 0) {
+                            parsed.cars.forEach(ensureCarSchema);
+                            db = parsed;
                         } else {
-                            if (parsed.logs) { logs = parsed.logs; safeStorageSet(STORAGE_KEY, logs); }
-                            if (parsed.oilConfig) { oilConfig = parsed.oilConfig; safeStorageSet(OIL_KEY, oilConfig); }
-                            if (parsed.grmConfig) { grmConfig = parsed.grmConfig; safeStorageSet(GRM_KEY, grmConfig); }
-                            if (parsed.insConfig) { insConfig = parsed.insConfig; safeStorageSet(INS_KEY, insConfig); }
-                            if (parsed.currentOdometer) {
-                                currentOdometer = parsed.currentOdometer;
-                                localStorage.setItem(ODO_KEY, currentOdometer);
-                                document.getElementById('inp-mileage').value = currentOdometer;
+                            const car = getCar();
+                            if (Array.isArray(parsed)) { car.logs = parsed; }
+                            else {
+                                if (parsed.logs) car.logs = parsed.logs;
+                                if (parsed.oilConfig) { car.widgets[0].lastKm = parsed.oilConfig.lastKm; car.widgets[0].interval = parsed.oilConfig.interval; }
+                                if (parsed.grmConfig) { car.widgets[1].lastKm = parsed.grmConfig.lastKm; car.widgets[1].interval = parsed.grmConfig.interval; }
+                                if (parsed.insConfig) car.insurance = parsed.insConfig;
+                                if (parsed.currentOdometer) car.odometer = parsed.currentOdometer;
+                                if (parsed.plate) {
+                                    const p = parsed.plate.split('|');
+                                    car.plateNum = p[0] || car.plateNum; car.plateReg = p[1] || car.plateReg;
+                                }
                             }
-                            if (parsed.plate) localStorage.setItem(PLATE_KEY, parsed.plate);
                         }
-                        loadPlate();
-                        document.getElementById('header-odometer').innerText = numFmt.format(currentOdometer);
-                        renderLogs();
-                        loadInsuranceForm();
-                        updateOilWidget();
-                        updateGrmWidget();
-                        tg.showPopup({message: 'Успешно восстановлено!'});
+                        saveDB(); refreshAllUI(true);
+                        tg.showPopup({ message: 'Данные успешно восстановлены!' });
                     });
                 } catch (err) {
-                    tg.showPopup({title: 'Ошибка', message: 'Неверный формат резервной копии.'});
+                    tg.showPopup({ title: 'Ошибка', message: 'Неверный формат файла бэкапа.' });
                 }
             };
-            reader.readAsText(file);
-            event.target.value = '';
+            reader.readAsText(file); event.target.value = '';
+        }
+
+        function escapeHtml(s) {
+            return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+        function escapeJs(s) {
+            return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         }
     </script>
 </body>
